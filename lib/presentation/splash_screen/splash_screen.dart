@@ -1,0 +1,104 @@
+import 'package:diverse_dream/constant/app_colors.dart';
+import 'package:diverse_dream/presentation/auth_screen/login_signup_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemChrome, SystemUiMode, SystemUiOverlay;
+
+import '../../constant/app_images.dart';
+
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fadeAnimation;
+  late Animation<Offset> _logoAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Initialize Animation Controller
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 2),
+    );
+
+    // Fade Animation for all elements
+    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+
+    // Logo Animation (Top-to-Bottom)
+    _logoAnimation = Tween<Offset>(begin: Offset(0, -1), end: Offset.zero).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+
+
+    // Start animations
+    _controller.forward();
+
+    Future.delayed(Duration(seconds: 2), () {
+      if (mounted) { // Check if the widget is still in the tree
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => LoginSignUpScreen()),
+        );
+      }
+    });
+  }
+
+
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: SystemUiOverlay.values);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+             AppColors.lightBrownClr, // Change to your desired colors
+             AppColors.lightBrownClr, // Change to your desired colors
+              AppColors.pinkClr,
+              AppColors.pinkClr,
+            ],
+            stops: [0.0, 0.3, 0.7, 1.0],
+          ),
+        ),
+        child: Center(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SlideTransition(
+                position: _logoAnimation,
+                child: FadeTransition(
+                  opacity: _fadeAnimation,
+                  child: SizedBox(
+                    height: 300,
+                    width: 300,
+                    child: Image.asset(AppImages.appLogo),
+                  ),
+                ),
+              ),
+              // First Text (Bottom-to-Top)
+            ],
+          ),
+        ),
+      ),
+    );
+
+  }
+}
