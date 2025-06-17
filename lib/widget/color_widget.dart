@@ -10,8 +10,9 @@ class ColorWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
     return Container(
-      width: 60,
+      width: screenWidth * 0.15,
       decoration: BoxDecoration(
           color: bgColor,
           borderRadius: BorderRadius.circular(10),

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "442193928217",
+    "project_id": "taleteller-26c37",
+    "storage_bucket": "taleteller-26c37.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:442193928217:android:97b0c0c6c8905cb63c4a88",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1api"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEJqY-CNOLPyhGRXOllzIqPRWZCRWaP4A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

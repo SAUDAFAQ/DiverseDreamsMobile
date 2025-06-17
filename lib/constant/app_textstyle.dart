@@ -9,14 +9,41 @@ class AppTextStyle {
 
   // ------------- Start  PlaypenSans TextStyle white Color -------------------- //
 
-  static final textStyleSixteenW500WhiteClr = TextStyle(
+  static final textStyleTwentyW700WhiteClr = TextStyle(
     fontFamily: 'PlaypenSans',
     fontSize: 20,
     fontWeight: FontWeight.w700,
     color: AppColors.whiteClr,
   );
 
+
+
+  static final textStyleFourteenW700WhiteClr = TextStyle(
+    fontFamily: 'PlaypenSans',
+    fontSize: 14,
+    fontWeight: FontWeight.w700,
+    color: AppColors.whiteClr,
+  );
+
+
+  static final textStyleSixteenW500WhiteClr = TextStyle(
+    fontFamily: 'PlaypenSans',
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+    color: AppColors.whiteClr,
+  );
+
+
   // ------------- Start  PlaypenSans TextStyle black Color -------------------- //
+
+  static final textStyleTwentyW500BlackClr = TextStyle(
+    fontFamily: 'PlaypenSans',
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+    color: AppColors.blackClr,
+  );
+
+  // ------------- Start  PlaypenSans TextStyle grey Color -------------------- //
 
   static final textStyleFourteenW300GryClr = TextStyle(
     fontFamily: 'PlaypenSans',
@@ -24,6 +51,8 @@ class AppTextStyle {
     fontSize: 14,
     color: Colors.grey,
   );
+
+  // ------------- Start  PlaypenSans TextStyle darkBlueGray Color -------------------- //
 
   static final textStyleTwentyFiveW500DarkBlueGryClr = TextStyle(
     fontFamily: 'PlaypenSans',
@@ -54,18 +83,23 @@ class AppTextStyle {
     fontSize: 16,
   );
 
-  static final textStyleW300PinkClr = TextStyle(
-    color: AppColors.pinkClr,
-    fontWeight: FontWeight.w300,
-    fontFamily: 'PlaypenSans',
-  );
-
   static final textStyleFourteenW300PinkClr = TextStyle(
     fontFamily: 'PlaypenSans',
     fontSize: 14,
     fontWeight: FontWeight.w300,
     color: AppColors.darkBlueGrayClr,
   );
+
+  // ------------- Start  PlaypenSans TextStyle pink Color -------------------- //
+
+
+  static final textStyleW300PinkClr = TextStyle(
+    color: AppColors.pinkClr,
+    fontWeight: FontWeight.w300,
+    fontFamily: 'PlaypenSans',
+  );
+
+// ------------- Start  PlaypenSans TextStyle purple Color -------------------- //
 
   static final textStyleEighteenW700PinkClr = TextStyle(
     fontFamily: 'PlaypenSans',

@@ -10,7 +10,7 @@ class CustomTextIconButton extends StatelessWidget {
   Color buttonColor;
   Color borderColor;
   Function onTap;
-  bool isIcon,isTextOnly;
+  bool isIcon,isTextOnly,isIconRightSide;
 
   TextStyle textStyle;
   BorderRadius borderRadius,whiteBorderRadius;
@@ -20,6 +20,7 @@ class CustomTextIconButton extends StatelessWidget {
         this.width,
         required this.height,
         required this.buttonColor,
+         this.isIconRightSide  = true,
         required this.whiteBorderRadius,
         required this.textStyle,
         required this.iconName,
@@ -73,19 +74,31 @@ class CustomTextIconButton extends StatelessWidget {
               ) :
 
 
-
-
+          isIconRightSide ?
 
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                buttonName,
-                style: textStyle,
-              ),
+             Expanded(child:  Text(
+               buttonName,
+               style: textStyle,
+             ),),
               SizedBox(width: 10,),
 
-              SvgPicture.asset(iconName,height: 20,)
+            SvgPicture.asset(iconName,height: 20,)
+            ],
+          ) :  Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+               SvgPicture.asset(iconName,height: 20,),
+              SizedBox(width: 10,),
+              Expanded(child: Text(
+                buttonName,
+                style: textStyle,
+              ),)
+
+
+
             ],
           ),
         ),

@@ -36,5 +36,15 @@ class AppStrings {
   static String storyLanguage = "Story Language";
   static String getPrintedBook = "Get Printed Book";
   static String tryAiGenerator = "Try AI Generator";
+  static String back = "Back";
+  static String createYourStory = "Create your story";
+  static String printYourBooks = "Print your books";
+  static String createStory = "Create story";
+  static String printBooks = "Print books";
+  static String next = "Next";
+  static String choosePlan = "Choose Plan";
+
+
+
 
 }

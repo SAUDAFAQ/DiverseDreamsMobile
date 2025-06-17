@@ -15,8 +15,11 @@ class ShowAgeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+
+    double screenWidth = MediaQuery.of(context).size.width;
     return Container(
-      width: 80,
+      width: screenWidth * 0.2,
       decoration: BoxDecoration(
           color: AppColors.whiteClr,
           borderRadius: BorderRadius.circular(20),

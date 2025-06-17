@@ -6,14 +6,17 @@ import '../constant/app_colors.dart';
 class HairStyleWidget extends StatelessWidget {
 
   String hairStyleImage;
+  double paddingAll;
 
 
-  HairStyleWidget({required  this.hairStyleImage});
+  HairStyleWidget({required  this.hairStyleImage,required this.paddingAll});
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
     return Container(
-        width: 80,
+      padding: EdgeInsets.all(paddingAll),
+        width: screenWidth * 0.2,
         decoration: BoxDecoration(
             color: AppColors.whiteClr,
             borderRadius: BorderRadius.circular(15),
@@ -25,13 +28,14 @@ class HairStyleWidget extends StatelessWidget {
             boxShadow: [
               BoxShadow(
                   color: AppColors.pinkClr,
-
                   offset: Offset(0, 7)
               )
             ]
         ),
         child: Center(
-          child: SvgPicture.asset(hairStyleImage),
+          child: SvgPicture.asset(hairStyleImage,
+            width: screenWidth * 0.2,
+          ),
         )
     );
   }
