@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../constant/app_colors.dart';
 import '../../constant/app_strings.dart';
 import '../../constant/app_textstyle.dart';
+import '../../core/localization/translation_manager.dart';
 import '../../widget/choice_chip.dart';
 import '../../widget/color_shade_box.dart';
 import '../../widget/credit_widget.dart';
@@ -28,6 +29,10 @@ class CharacterInformationStep extends StatefulWidget {
   final TextEditingController bodyTypeController;
   final String userJourneyType;
   final int credits;
+  // Add these two fields for state restoration
+  final String initialSelectedAge;
+  final String initialSelectedGender;
+
   // Constructor to accept the callback
   const CharacterInformationStep({
     super.key,
@@ -44,20 +49,22 @@ class CharacterInformationStep extends StatefulWidget {
     required this.bodyTypeController,
     required this.userJourneyType,
     required this.credits,
+    this.initialSelectedAge = '',
+    this.initialSelectedGender = '',
   });
 
   @override
-  _CharacterInformationStepState createState() =>
-      _CharacterInformationStepState();
+  _CharacterInformationStepState createState() => _CharacterInformationStepState();
 }
 
 class _CharacterInformationStepState extends State<CharacterInformationStep> {
-  String selectedAge = '';
-  String selectedGender = '';
+  late String selectedAge;
+  late String selectedGender;
   String genderInput = '';
   int selectedIndex = -1;
   String? selectedBodyType;
   bool isStoryGeneratorUserJourney = false;
+  final translator = TranslationManager();
   // Callback for when the Next button is pressed
   void _onNextButtonPressed() {
     // Call the passed-in callback function with selected data
@@ -88,6 +95,8 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
   @override
   void initState() {
     super.initState();
+    selectedAge = widget.initialSelectedAge;
+    selectedGender = widget.initialSelectedGender;
     widget.otherGenderController.addListener(() {
       if (widget.otherGenderController.text.isNotEmpty) {
         selectedGender = '';
@@ -179,7 +188,8 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                               TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: "Enter Character Name ",
+                                    text: translator
+                                        .translate('enter_character_name'),
                                     style: TextStyle(
                                       fontFamily: 'Playpensans',
                                       fontSize: titleFontSize,
@@ -202,14 +212,14 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                             CustomTextField(
                               width: maxWidth,
                               controller: widget.characterNameController,
-                              labelText: "Enter your character name",
+                              labelText: translator.translate('enter_your_character_name'),
                             ),
                             const SizedBox(height: 32),
                             Text.rich(
                               TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: "Age ",
+                                    text: translator.translate('age'),
                                     style: TextStyle(
                                       fontFamily: 'Playpensans',
                                       fontSize: titleFontSize,
@@ -234,10 +244,10 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                               runSpacing:
                                   10, // Add spacing between rows for small screens
                               children: [
-                                '0-2 years',
-                                '3-5 years',
-                                '6-8 years',
-                                '9-12 years',
+                                '0-2 ${translator.translate('years')}',
+                                '3-5 ${translator.translate('years')}',
+                                '6-8 ${translator.translate('years')}',
+                                '9-12 ${translator.translate('years')}',
                               ].map((age) {
                                 return ConstrainedBox(
                                   constraints: BoxConstraints(
@@ -258,7 +268,7 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                               TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: "Gender ",
+                                    text: translator.translate('gender'),
                                     style: TextStyle(
                                       fontFamily: 'Playpensans',
                                       fontSize: titleFontSize,
@@ -307,7 +317,7 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                               TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: "Skin Tone ",
+                                    text: translator.translate('skin_tone'),
                                     style: TextStyle(
                                       fontFamily: 'Playpensans',
                                       fontSize: titleFontSize,
@@ -368,7 +378,7 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                             Row(
                               children: [
                                 Text(
-                                  "Body Type",
+                                  translator.translate('body_type'),
                                   style: TextStyle(
                                     fontFamily: 'Playpensans',
                                     fontSize: titleFontSize,
@@ -397,7 +407,8 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                                   Expanded(
                                     child: CustomTextField(
                                         controller: widget.bodyTypeController,
-                                        labelText: "Other (Please specify)",
+                                        labelText: translator
+                                            .translate('other_please_specify'),
                                         width: 25),
                                   ),
                                 ],

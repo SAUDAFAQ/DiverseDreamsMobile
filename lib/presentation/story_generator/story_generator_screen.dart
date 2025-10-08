@@ -4,8 +4,14 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
+import '../../constant/app_colors.dart';
+import '../../constant/app_images.dart';
+import '../../constant/app_strings.dart';
+import '../../constant/app_textstyle.dart';
+import '../../core/localization/translation_manager.dart';
 import '../../model/model_story.dart';
 import '../../routes/routes.dart';
+import '../../widget/custom_button.dart';
 import '../utils/color_utils.dart';
 import 'cubit/story_generator_cubit.dart';
 import 'cubit/story_generator_states.dart';
@@ -58,7 +64,7 @@ class _StoryGeneratorScreenState extends State<StoryGeneratorScreen>
   // For background effects
   late AnimationController _backgroundController;
   late Animation<double> _backgroundAnimation;
-
+  final translator = TranslationManager();
   bool _showControls = false;
 
   @override
@@ -398,9 +404,11 @@ class _StoryGeneratorScreenState extends State<StoryGeneratorScreen>
                       AnimatedOpacity(
                         opacity: _showControls ? 1.0 : 0.0,
                         duration: const Duration(milliseconds: 300),
-                        child: Container(
-                          color: Colors.black.withOpacity(0.4),
-                          child: SafeArea(
+                        child: IgnorePointer(
+                          ignoring: !_showControls,
+                          child: Container(
+                            color: Colors.black.withOpacity(0.4),
+                            child: SafeArea(
                             child: Column(
                               children: [
                                 // Top controls - Close button
@@ -554,7 +562,7 @@ class _StoryGeneratorScreenState extends State<StoryGeneratorScreen>
                           ),
                         ),
                       ),
-
+                      ),
                       // Quiz button on last page
                       if (currentPage == totalPages - 1 && !widget.isArchieve)
                         Positioned(
@@ -598,8 +606,8 @@ class _StoryGeneratorScreenState extends State<StoryGeneratorScreen>
                                     ),
                                   ],
                                 ),
-                                child: const Text(
-                                  "Take Quiz!",
+                                child:  Text(
+                                  translator.translate('take_quiz'),
                                   style: TextStyle(
                                     fontFamily: 'PlaypenSans',
                                     fontSize: 18,
@@ -711,16 +719,18 @@ class _StoryGeneratorScreenState extends State<StoryGeneratorScreen>
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(5, (index) {
-                    return IconButton(
-                      icon: Icon(
-                        index < selectedRating ? Icons.star : Icons.star_border,
-                        color: Colors.amber,
-                        size: 30.0,
+                    return Expanded(
+                      child: IconButton(
+                        icon: Icon(
+                          index < selectedRating ? Icons.star : Icons.star_border,
+                          color: Colors.amber,
+                          size: 30.0,
+                        ),
+                        onPressed: () {
+                          selectedRating = index + 1;
+                          (context as Element).markNeedsBuild();
+                        },
                       ),
-                      onPressed: () {
-                        selectedRating = index + 1;
-                        (context as Element).markNeedsBuild();
-                      },
                     );
                   }),
                 ),
@@ -729,39 +739,58 @@ class _StoryGeneratorScreenState extends State<StoryGeneratorScreen>
           ),
           actionsAlignment: MainAxisAlignment.spaceEvenly,
           actions: [
-            IconButton(
-              onPressed: () async {
-                String feedback = feedbackController.text;
-                int rating = selectedRating;
 
-                try {
-                  bContext
-                      .read<StoryGeneratorCubit>()
-                      .saveFeedbackAndRating(feedback, rating);
+            CustomTextIconButton(
+              buttonName:  AppStrings.send,
+              isIconRightSide: false,
+              isIcon: false,
+              isTextOnly: false,
+              whiteBorderRadius: BorderRadius.circular(14),
+              height: 40,
+              width:  120,
+              buttonColor: AppColors.darkPinkClr,
+              textStyle: AppTextStyle.textStyleTwentyW700WhiteClr,
+              borderRadius: BorderRadius.circular(15),
+              onTap: () async {
+            String feedback = feedbackController.text;
+            int rating = selectedRating;
 
-                  debugPrint('Feedback and rating saved successfully');
-                } catch (e) {
-                  debugPrint('Error saving feedback and rating: $e');
-                }
+            try {
+            bContext
+                .read<StoryGeneratorCubit>()
+                .saveFeedbackAndRating(feedback, rating);
 
-                if (!bContext.mounted) return;
+            debugPrint('Feedback and rating saved successfully');
+            } catch (e) {
+            debugPrint('Error saving feedback and rating: $e');
+            }
 
-                // Stop audio and close the dialog
-                await bContext
-                    .read<StoryGeneratorCubit>()
-                    .stopAllAudio(); // Stop audio
-                if (!bContext.mounted) return;
-                Navigator.of(bContext).pop(); // Close the dialog
-                Navigator.pushNamed(
-                    bContext, AppRoutes.storyArchive); // Navigate to home
+            if (!bContext.mounted) return;
+
+            // Stop audio and close the dialog
+            await bContext
+                .read<StoryGeneratorCubit>()
+                .stopAllAudio(); // Stop audio
+            if (!bContext.mounted) return;
+            Navigator.of(bContext).pop(); // Close the dialog
+            Navigator.pushNamed(
+            bContext, AppRoutes.storyArchive);
               },
-              icon: Image.asset(
-                'assets/icons/send_button.png',
-                height: 50,
-              ),
             ),
-            IconButton(
-              onPressed: () async {
+
+            CustomTextIconButton(
+              buttonName:  AppStrings.cancel,
+              isIconRightSide: false,
+              iconName: AppImages.arrowLeftIcon,
+              isIcon: false,
+              isTextOnly: false,
+              whiteBorderRadius: BorderRadius.circular(14),
+              height: 40,
+              width:  120,
+              buttonColor: AppColors.darkPinkClr,
+              textStyle: AppTextStyle.textStyleTwentyW700WhiteClr,
+              borderRadius: BorderRadius.circular(15),
+              onTap: () async {
                 try {
                   await bContext
                       .read<StoryGeneratorCubit>()
@@ -774,10 +803,6 @@ class _StoryGeneratorScreenState extends State<StoryGeneratorScreen>
                   debugPrint('Error stopping audio: $e');
                 }
               },
-              icon: Image.asset(
-                'assets/icons/cancel_button.png',
-                height: 50,
-              ),
             ),
           ],
         );

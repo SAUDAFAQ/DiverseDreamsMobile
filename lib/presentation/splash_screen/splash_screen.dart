@@ -1,5 +1,4 @@
 import 'package:diverse_dream/constant/app_colors.dart';
-import 'package:diverse_dream/presentation/auth_screen/login_signup_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'
@@ -7,8 +6,6 @@ import 'package:flutter/services.dart'
 
 import '../../constant/app_images.dart';
 import '../../routes/routes.dart';
-import '../dashboard/dashboard.dart';
-import '../story_archive/story_archive_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -22,9 +19,7 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   late Animation<Offset> _logoAnimation;
-  User? _user;
   bool isAdmin = false;
-  bool _isLoading = true;
 
   @override
   void initState() {
@@ -59,9 +54,7 @@ class _SplashScreenState extends State<SplashScreen>
   Future<void> _initializeUser() async {
     User? user = FirebaseAuth.instance.currentUser;
     setState(() {
-      _user = user;
       isAdmin = user?.email == "admin@gmail.com";
-      _isLoading = false; // <-- Mark as loaded
     });
 
     if (user == null) {

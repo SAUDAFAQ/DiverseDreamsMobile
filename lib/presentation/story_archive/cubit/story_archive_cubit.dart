@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:bloc/bloc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:diverse_dream/presentation/story_archive/cubit/story_archive_state.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 
 class StoryArchiveCubit extends Cubit<StoryArchiveState> {
   // static final List<Map<String, dynamic>> _initialStoryList = [
@@ -121,6 +124,25 @@ class StoryArchiveCubit extends Cubit<StoryArchiveState> {
     } catch (e) {
       emit(const StoryArchiveState.error(
           'Error signing out. Please try again later.'));
+    }
+  }
+
+  void saveFeedbackAndRating(String feedback, int rating) {
+    try {
+      final DateTime dateTime = DateTime.now();
+      final String feedbackId = '${dateTime.millisecondsSinceEpoch}_${Random().nextInt(10000) + 1}';
+      final userId = FirebaseAuth.instance.currentUser?.uid;
+      final feedbackRef =
+      FirebaseFirestore.instance.collection('general_feedbacks').doc(feedbackId);
+      feedbackRef.set({
+        'feedbackText': feedback,
+        'feedbackRating': rating,
+        'userId': userId,
+        'timestamp': dateTime,
+      });
+      debugPrint('Feedback and rating saved successfully');
+    } catch (e) {
+      debugPrint('Error saving feedback and rating: $e');
     }
   }
 

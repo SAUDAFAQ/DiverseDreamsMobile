@@ -31,6 +31,7 @@ class AppImages {
   static const turkishFlag =  'assets/icons/turkish_flag.svg';
   static const backgroundSmall =  'assets/images/background_small.png';
   static const backgroundLarge =  'assets/images/background_image_large.png';
+  static const homePageBackground =  'assets/images/home_page_background.png';
 
 
 }

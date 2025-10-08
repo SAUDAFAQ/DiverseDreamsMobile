@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'package:bloc/bloc.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../data/services/speechService.dart' as createSpeechHttp;
 import '../../utils/config.dart';
 import '../../utils/helper/download_helper_mobile.dart';
@@ -128,6 +130,13 @@ class StoryDetailCubit extends Cubit<StoryDetailState> {
       String checkoutUrl = results.data['url'];
 
       // Redirect the user to the checkout URL
+      // For web platforms, use url_launcher
+      if (kIsWeb) {
+        await launchUrl(Uri.parse(checkoutUrl));
+      } else {
+        // For mobile platforms, you might want to handle this differently
+        debugPrint('Checkout URL: $checkoutUrl');
+      }
 
     } catch (e) {
       debugPrint('Error creating checkout session: $e');

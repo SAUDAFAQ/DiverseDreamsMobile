@@ -1,4 +1,4 @@
-import 'package:flutter_application_1api/core/localization/language_setting.dart';
+import 'language_setting.dart';
 
 class TranslationManager {
   final Map<String, Map<SupportedLanguage, String>> _translations = {

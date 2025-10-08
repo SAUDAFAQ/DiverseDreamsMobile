@@ -1,6 +1,7 @@
 import 'package:diverse_dream/presentation/auth_screen/login_signup_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/cupertino.dart';
 
 import '../model/model_story.dart';
 import '../presentation/auth_screen/cubit/login_cubit.dart';
@@ -42,7 +43,7 @@ class AppRoutes {
     switch (settings.name) {
       case home:
       // Extract storyData
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (context) {
             return BlocProvider(
               create: (context) =>
@@ -59,7 +60,7 @@ class AppRoutes {
         args?['storyData']; // Extract storyData
         final bool isArchieve = args?['isArchieve'];
 
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (context) {
             return BlocProvider(
               create: (context) => StoryDetailCubit(
@@ -71,7 +72,7 @@ class AppRoutes {
         );
 
       case login:
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (context) {
             return BlocProvider(
               create: (context) =>
@@ -84,7 +85,7 @@ class AppRoutes {
 
 
       case subscription:
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (context) {
             return BlocProvider(
               create: (context) => SubscriptionCubit(),
@@ -97,7 +98,7 @@ class AppRoutes {
         final args = settings.arguments as Map<String, dynamic>?; // Cast to Map
         final Map<String, dynamic>? characterDetails =
         args?['characterDetails']; // Extract storyData
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (context) {
             return BlocProvider(
               create: (context) => StoryInputDetailCubit(
@@ -115,17 +116,17 @@ class AppRoutes {
         final String story = args?['story']; // Extract storyData
         final String characterAge = args?['characterAge']; // Extract storyData
         final String language = args?['language']; // Extract storyData
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (context) {
             return BlocProvider(
               create: (context) => QuizCubit(story, characterAge, language),
-              child: const QuizScreen(),
+              child:  QuizScreen(),
             );
           },
         );
 
       case storyArchive:
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (context) {
             return BlocProvider(
               create: (context) => StoryArchiveCubit(),
@@ -140,7 +141,7 @@ class AppRoutes {
         final bool isArchieve = args?['isArchieve'];
         final String characterAge = args?['characterAge'];
         final String language = args?['language'];
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (context) {
             return BlocProvider(
               create: (context) => StoryGeneratorCubit(storyDetails, language),
@@ -157,7 +158,7 @@ class AppRoutes {
         final String userJourneyType =
         args?['userJourneyType']; // Extract storyData
 
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (context) {
             return BlocProvider(
               create: (context) => StoryCreationInformationCubit(
@@ -170,14 +171,14 @@ class AppRoutes {
         );
 
       case dashboard:
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (context) {
             return const OrdersDashboard();
           },
         );
 
       case characterInput:
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (context) {
             return BlocProvider(
               create: (context) => CharacterInputCubit(),
@@ -187,12 +188,12 @@ class AppRoutes {
         );
 
       case quizLoading:
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
           builder: (_) => const QuizLoadingScreen(),
         );
 
       default:
-        return MaterialPageRoute(
+        return CupertinoPageRoute(
             builder: (_) => const StoryArchiveScreen()); // Fallback to home
     }
   }

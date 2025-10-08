@@ -3,6 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
+import '../../constant/app_colors.dart';
+import '../../constant/app_images.dart';
+import '../../constant/app_strings.dart';
+import '../../constant/app_textstyle.dart';
+import '../../core/localization/translation_manager.dart';
+import '../../widget/custom_button.dart';
 import '../../widget/loading_screen_quiz.dart';
 import '../utils/color_utils.dart';
 import 'cubit/quiz_cubit.dart';
@@ -22,8 +28,10 @@ Widget QuizScreenUseCase(BuildContext context) {
 }
 
 class QuizScreen extends StatelessWidget {
-  const QuizScreen({super.key});
 
+
+
+  final translator = TranslationManager();
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -80,7 +88,7 @@ class QuizScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       Text(
-                        "🎉 Question ${state.currentIndex + 1} 🎉",
+                        "🎉 ${translator.translate('question')} ${state.currentIndex + 1} 🎉",
                         style: TextStyle(
                           fontSize: 24,
                           fontFamily: 'PlaypenSans',
@@ -114,36 +122,47 @@ class QuizScreen extends StatelessWidget {
 
               // Next Button
               if (state.selectedAnswer != null)
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  constraints: BoxConstraints(
-                    minWidth: isMobile ? 30 : 40,
-                  ),
-                  onPressed: () {
+
+
+                CustomTextIconButton(
+                  buttonName:  AppStrings.next,
+                  isIconRightSide: true,
+
+                  iconName: AppImages.arrowRightIcon,
+                  isIcon: false,
+                  isTextOnly: false,
+                  whiteBorderRadius: BorderRadius.circular(14),
+                  height: 40,
+                  width:  150,
+                  buttonColor: AppColors.darkPinkClr,
+                  textStyle: AppTextStyle.textStyleTwentyW700WhiteClr,
+                  borderRadius: BorderRadius.circular(15),
+                  onTap: (){
                     _handleNextButtonPressed(context, state);
                   },
-                  icon: Image.asset(
-                    'assets/icons/next_button.png',
-                    height: isMobile ? 40 : 50,
-                  ),
-                ),
+                )
             ],
           ),
         ),
         Positioned(
           top: isMobile ? 15 : 10,
           left: isMobile ? 15 : 10,
-          child: IconButton(
-            padding: EdgeInsets.zero,
-            icon: Image.asset(
-              isMobile
-                  ? 'assets/icons/cross_button.png'
-                  : 'assets/icons/back_button.png',
-              height: 40.0,
+          child: Container(
+            height: 30,
+            width: 30,
+            decoration: BoxDecoration(
+              color: AppColors.pinkClr,
+              shape: BoxShape.circle
             ),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
+            child: IconButton(
+              padding: EdgeInsets.zero,
+              icon: Icon(Icons.close,
+                color: AppColors.whiteClr,
+              ),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
           ),
         ),
       ],
@@ -252,16 +271,25 @@ class QuizScreen extends StatelessWidget {
                 ],
               ),
               actions: [
-                IconButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                    Navigator.pop(context);
+
+
+                CustomTextIconButton(
+                  buttonName:  AppStrings.finish,
+                  isIconRightSide: false,
+                  isIcon: false,
+                  isTextOnly: true,
+                  whiteBorderRadius: BorderRadius.circular(14),
+                  height: 40,
+                  width:  120,
+                  buttonColor: AppColors.darkPinkClr,
+                  textStyle: AppTextStyle.textStyleTwentyW700WhiteClr,
+                  borderRadius: BorderRadius.circular(15),
+                  onTap: () {
+                Navigator.pop(context);
+                Navigator.pop(context);
                   },
-                  icon: Image.asset(
-                    'assets/icons/finish_button.png',
-                    height: 45.0,
-                  ),
-                ),
+                )
+
               ]);
         },
       );

@@ -6,7 +6,7 @@ import 'package:audioplayers/audioplayers.dart';
 class AudioManager {
   final AudioPlayer _player = AudioPlayer();
   List<String> audioUrls = [
-    'assets/audio/story_bg_music.mp3',
+    'audio/story_bg_music.mp3',
   ];
 
   AudioManager();
@@ -15,11 +15,15 @@ class AudioManager {
     try {
       // Determine the audio source based on platform
       String audioSource = _resolveAudioSource();
+      debugPrint('Background music source: $audioSource');
 
       // Set up audio player configuration
       await _player.setSource(AssetSource(audioSource));
+      debugPrint('Background music source set successfully');
+      
       await _player.setReleaseMode(ReleaseMode.loop);
-      await _player.setVolume(0.06);
+      await _player.setVolume(0.08);
+      debugPrint('Background music configuration set successfully');
 
       // Web-specific initialization
       if (kIsWeb) {
@@ -29,7 +33,6 @@ class AudioManager {
 
       // Start playing
       await _player.resume();
-
       debugPrint('Background music started successfully');
     } catch (e) {
       debugPrint('Background Music Initialization Error: $e');
@@ -38,17 +41,11 @@ class AudioManager {
   }
 
   String _resolveAudioSource() {
-    if (kIsWeb) {
-      return 'audio/${audioUrls[getRandomIndex()].split('/').last}';
-    }
-    return audioUrls[getRandomIndex()];
+    int index = getRandomIndex();
+    String selectedAudio = audioUrls[index];
+    return selectedAudio;
   }
 
-  String _getWebCompatibleUrl(String originalUrl) {
-    // Ensure the URL is web-compatible
-    // This might involve prepending 'assets/' or using a full URL
-    return kIsWeb ? 'assets/$originalUrl' : originalUrl;
-  }
 
   int getRandomIndex() {
     final random = Random();
@@ -72,5 +69,9 @@ class AudioManager {
 
   Future<void> stopBackgroundMusic() async {
     await _player.stop();
+  }
+
+  Future<void> dispose() async {
+    await _player.dispose();
   }
 }

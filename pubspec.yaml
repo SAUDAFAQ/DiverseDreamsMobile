@@ -72,11 +72,10 @@ dependencies:
   firebase_core: ^3.14.0
   google_sign_in: ^6.3.0
 
-  webview_flutter: ^4.2.4
 
   # payemnt Stripe
-  stripe_sdk: ^5.0.0
-  flutter_stripe: ^10.0.0
+#  stripe_sdk: ^5.0.0
+#  flutter_stripe: ^10.0.0
 
 
 
@@ -119,6 +118,9 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/lottie/
+    - assets/audio/
+    - assets/rive/
+    - assets/icons/mobile/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

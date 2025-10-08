@@ -4,6 +4,7 @@ import '../../constant/app_colors.dart';
 import '../../constant/app_images.dart';
 import '../../constant/app_strings.dart';
 import '../../constant/app_textstyle.dart';
+import '../../core/localization/translation_manager.dart';
 import '../../widget/credit_widget.dart';
 import '../../widget/custom_button.dart';
 import '../../widget/custom_dropdown.dart';
@@ -52,7 +53,7 @@ class _StoryInformationStepState extends State<StoryInformationStep> {
   String? selectedMotivation;
   bool isStoryGeneratorUserJourney = false;
   String selectedFlag = 'en'; // Default selected flag
-
+  final translator = TranslationManager();
   @override
   void initState() {
     super.initState();
@@ -127,7 +128,7 @@ class _StoryInformationStepState extends State<StoryInformationStep> {
                           SizedBox(
                               height: isStoryGeneratorUserJourney ? 0 : 32),
                           Text(
-                            "What Does Your Child Love?",
+                            translator.translate('what_does_your_child_love'),
                             style: TextStyle(
                               fontFamily: 'PlaypenSans',
                               fontSize: screenWidth > 800 ? 16 : 14,
@@ -138,31 +139,28 @@ class _StoryInformationStepState extends State<StoryInformationStep> {
                           const SizedBox(height: 14),
                           CustomTextField(
                             controller: widget.hobbiesController,
-                            labelText:
-                                "E.g. She loves painting and building puzzles. Recently, she has been interested with dinosaurs and enjoys learning about them. / He enjoys playing the drums, and has recently discovered a love for ice skating.",
+                            labelText: translator.translate('what_does_your_child_love_example'),
                             width: maxWidth,
                             maxLines: 2,
                           ),
                           SizedBox(height: screenWidth > 800 ? 32 : 24),
                           TextTooltip(
-                            label: "What Should the Story Be About?",
+                            label: translator.translate('what_should_the_story_be_about'),
                             fontSize: screenWidth > 800 ? 16 : 13.9,
-                            tooltipMessage:
-                                "If you mention other characters in this section, please include their visual details (e.g., skin color, hair details ) for better illustrations.",
+                            tooltipMessage: translator.translate('what_should_the_story_be_about_example'),
                             hexColor: '#424376',
                             screenWidth: screenWidth,
                           ),
                           const SizedBox(height: 14),
                           CustomTextField(
                             controller: widget.storyIdeaController,
-                            labelText:
-                                "E.g. I want a story should be around eating healthy, he has been eating a lot of chocolate lately / a story about sharing, since she struggles with letting her siblings play with her toys / a story explaining racism in a way a child can understand / a story breaking gender norms, like a boy loving playing with dolls or a girl playing with trucks.",
+                            labelText: translator.translate('what_should_the_story_be_about_example'),
                             width: maxWidth,
                             maxLines: 3,
                           ),
                           SizedBox(height: screenWidth > 800 ? 32 : 24),
                           Text(
-                            "Story Theme",
+                            translator.translate('story_theme'),
                             style: TextStyle(
                               fontFamily: 'PlaypenSans',
                               fontSize: screenWidth > 800 ? 16 : 14,
@@ -189,7 +187,7 @@ class _StoryInformationStepState extends State<StoryInformationStep> {
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Story Language",
+                                      translator.translate('story_language'),
                                       style: TextStyle(
                                         fontFamily: 'PlaypenSans',
                                         fontSize: screenWidth > 800 ? 16 : 14,
@@ -212,7 +210,7 @@ class _StoryInformationStepState extends State<StoryInformationStep> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Story Language",
+                                      translator.translate('story_language'),
                                       style: TextStyle(
                                         fontFamily: 'PlaypenSans',
                                         fontSize: screenWidth > 800 ? 16 : 14,

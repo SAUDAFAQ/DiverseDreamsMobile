@@ -4,6 +4,7 @@ import '../../constant/app_colors.dart';
 import '../../constant/app_images.dart';
 import '../../constant/app_strings.dart';
 import '../../constant/app_textstyle.dart';
+import '../../core/localization/translation_manager.dart';
 import '../../widget/choice_chip.dart';
 import '../../widget/color_shade_box.dart';
 import '../../widget/credit_widget.dart';
@@ -64,6 +65,8 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
   int selectedEyeColorIndex = -1;
   String? selectedOption;
   bool isStoryGeneratorUserJourney = false;
+  final translator = TranslationManager();
+
 
   void _onHairStyleSelected(String hairStyle) {
     widget.onSelectedHairStyle(hairStyle);
@@ -182,7 +185,7 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                               text: TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: "Hair Style ",
+                                    text: translator.translate('hair_style'),
                                     style: TextStyle(
                                       fontFamily: 'Playpensans',
                                       fontSize: isMobileView ? 14 : 16,
@@ -265,7 +268,7 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                               text: TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: "Hair Color ",
+                                    text: translator.translate('hair_color'),
                                     style: TextStyle(
                                       fontFamily: 'Playpensans',
                                       fontSize: isMobileView ? 14 : 16,
@@ -341,7 +344,7 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                                         child: CustomTextField(
                                           controller:
                                               widget.hairColorController,
-                                          labelText: "Other (Please specify)",
+                                          labelText: translator.translate('other_please_specify'),
                                           width: constraints.maxWidth > 800
                                               ? 300
                                               : constraints.maxWidth * 0.7,
@@ -354,7 +357,7 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                               text: TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: "Eye Color ",
+                                    text: translator.translate('eye_color'),
                                     style: TextStyle(
                                       fontFamily: 'Playpensans',
                                       fontSize: isMobileView ? 14 : 16,
@@ -427,7 +430,7 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                                           child: CustomTextField(
                                             controller:
                                                 widget.eyeColorController,
-                                            labelText: "Other (Please specify)",
+                                            labelText: translator.translate('other_please_specify'),
                                             width: constraints.maxWidth > 800
                                                 ? 300
                                                 : constraints.maxWidth * 0.7,
@@ -441,10 +444,10 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 TextTooltip(
-                                  label: "Unique Traits",
+                                  label: translator.translate('unique_traits'),
                                   fontSize: screenWidth > 800 ? 16 : 14,
                                   tooltipMessage:
-                                      "Please provide details in 'Story Idea' section",
+                                  translator.translate('please_provide_details_in_story_idea_section'),
                                   hexColor: '#424376',
                                   screenWidth: screenWidth,
                                 ),
@@ -472,7 +475,7 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                             Row(
                               children: [
                                 Text(
-                                  "Extra Details",
+                                  translator.translate('extra_visual_details'),
                                   style: TextStyle(
                                     fontFamily: 'Playpensans',
                                     fontSize: isMobileView ? 14 : 16,
@@ -484,8 +487,7 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                                 Expanded(
                                   child: CustomTextField(
                                     controller: widget.extraDetailsController,
-                                    labelText:
-                                        "E.g: She wears blue glasses and loves wearing her favorite red hoodie ...",
+                                    labelText: translator.translate('extra_visual_details_example'),
                                     width: constraints.maxWidth > 800
                                         ? 300
                                         : constraints.maxWidth * 0.7,

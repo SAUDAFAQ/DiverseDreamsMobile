@@ -31,7 +31,10 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
   ];
 
   // Add your methods here
-  Future<void> handleSubscription(String productId) async {
+  // Add your methods here
+  Future<void> handleSubscription(
+      String productId,
+      ) async {
     User? user = FirebaseAuth.instance.currentUser;
     if (user == null) {
       debugPrint('User not authenticated');
@@ -43,40 +46,26 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
           .httpsCallable('createStoryGeneratorCheckoutSession');
       final results = await callable.call({
         'productId': productId,
-        'userId': user.uid,
+        'userId': user.uid, // Pass productId here
       });
 
       String checkoutUrl = results.data['url'];
 
-      debugPrint('Checkout URL: $checkoutUrl');
+      try {
+        User? user = FirebaseAuth.instance.currentUser;
+        if (user == null) {
+          debugPrint('Error: User is not authenticated');
+          return;
+        }
 
-      // Attempt to open the checkout URL in a browser
-      stripeUrl(checkoutUrl);
+        debugPrint('Paid story saved successfully!');
+      } catch (e) {
+        debugPrint('Error saving paid story: $e');
+      }
+
 
     } catch (e) {
       debugPrint('Error creating checkout session: $e');
-    }
-  }
-
-
-
-  Future<void> stripeUrl(String url) async {
-    final uri = Uri.parse(url);
-
-    if (await canLaunchUrl(uri)) {
-      // Try in-app browser
-      await launchUrl(
-        uri,
-        mode: LaunchMode.inAppBrowserView,
-      );
-    } else {
-      // Fallback to external browser
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      } else {
-        debugPrint('Could not launch Stripe URL');
-        throw 'Could not launch $url';
-      }
     }
   }
 

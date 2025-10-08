@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'dart:ui';
 import '../../constant/app_images.dart';
+import '../../core/localization/translation_manager.dart';
 import '../../routes/routes.dart';
 import '../../widget/loading_screen.dart';
 import '../../widget/stepper.dart';
@@ -54,6 +55,7 @@ class _StoryCreationInformationScreenState
   Map<String, String> hairStyleOptions = {};
   List<String> bodyTypeOptions = [];
   String interestHobbies = '';
+  final translator = TranslationManager();
   // Controllers to hold form data
   final TextEditingController characterNameController = TextEditingController();
   final TextEditingController otherGenderController = TextEditingController();
@@ -135,185 +137,196 @@ class _StoryCreationInformationScreenState
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<StoryCreationInformationCubit,
-        StoryCreationInformationState>(listener: (context, state) {
-      if (state is StoryCreationInformationStateError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(state.errorMessage)),
-        );
-      }
+    return WillPopScope(
+      onWillPop: () async {
+        if (_currentStep > 0) {
+          setState(() {
+            _currentStep--;
+          });
+          return false;
+        }
+        return true;
+      },
+      child: BlocConsumer<StoryCreationInformationCubit,
+          StoryCreationInformationState>(listener: (context, state) {
+        if (state is StoryCreationInformationStateError) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.errorMessage)),
+          );
+        }
 
-      if (state is StoryCreationInformationStateGenerating) {
-        Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              LoadingAnimationWidget.twistingDots(
-                leftDotColor: const Color(0xFF1A1A3F),
-                rightDotColor: const Color(0xFFEA3799),
-                size: 100,
-              ),
-              const SizedBox(height: 20),
-              Text(
-                'The AI will take up to 2-3 minutes to generate your personalized story.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'PlaypenSans',
-                  fontWeight: FontWeight.w500,
-                  fontSize: MediaQuery.of(context).size.width > 600 ? 24 : 16,
-                  color: hexToColor('#424376'),
-                  decoration: TextDecoration.none,
+        if (state is StoryCreationInformationStateGenerating) {
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                LoadingAnimationWidget.twistingDots(
+                  leftDotColor: const Color(0xFF1A1A3F),
+                  rightDotColor: const Color(0xFFEA3799),
+                  size: 100,
                 ),
-              ),
-            ],
-          ),
-        );
-      }
-
-      if (state is StoryCreationInformationStateSuccess) {
-        // Navigator.pushNamed(
-        //   context,
-        //   AppRoutes.storyGenerator,
-        //   arguments: {
-        //     'characterAge': selectedAge,
-        //     'language': selectedLanguauge == '' ? 'English' : selectedLanguauge,
-        //     'storyDetails': state.story,
-        //     'isArchieve': false,
-        //   },
-        // );
-      }
-    }, builder: (context, state) {
-      return state.maybeWhen(
-        loading: () => Center(
-          child: LoadingAnimationWidget.twistingDots(
-            leftDotColor: const Color(0xFF1A1A3F),
-            rightDotColor: const Color(0xFFEA3799),
-            size: 100,
-          ),
-        ),
-        generating: () => LoadingScreen(),
-        initial: (int credits) => Scaffold(
-          body: LayoutBuilder(
-            builder: (BuildContext context, BoxConstraints constraints) {
-              final bool isSmallScreen = constraints.maxWidth < 800;
-              final String backgroundImage = constraints.maxWidth < 550
-                  ? AppImages.backgroundSmall
-                  : AppImages.backgroundLarge;
-
-              return Container(
-                height: constraints.maxHeight,
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(backgroundImage),
-                    fit: BoxFit.fill,
+                const SizedBox(height: 20),
+                Text(
+                  'The AI will take up to 2-3 minutes to generate your personalized story.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'PlaypenSans',
+                    fontWeight: FontWeight.w500,
+                    fontSize: MediaQuery.of(context).size.width > 600 ? 24 : 16,
+                    color: hexToColor('#424376'),
+                    decoration: TextDecoration.none,
                   ),
                 ),
-                child: Row(
-                  children: [
-                    // Left Side Stepper with Flex 1
-                    if (!isSmallScreen)
-                      Expanded(
-                        flex: 1,
-                        child: Container(
-                          decoration: const BoxDecoration(
-                            color: Colors.transparent,
-                          ),
-                          padding: constraints.maxWidth > 800
-                              ? const EdgeInsets.fromLTRB(80, 20, 40, 20)
-                              : const EdgeInsets.fromLTRB(20, 10, 20, 10),
-                          child: Column(
-                            children: [
-                              InkWell(
-                                onTap: () => {},
-                                    // Navigator.pushNamed(
-                                    // context, AppRoutes.storyArchive),
-                                child: Padding(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(0, 0, 0, 10),
-                                  child: Image.asset(
-                                    'assets/images/logo.png',
-                                    fit: BoxFit.contain,
-                                  ),
-                                ),
-                              ),
-                              const Spacer(),
-                              // Stepper
-                              ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  maxWidth: isSmallScreen
-                                      ? constraints.maxWidth * 0.8
-                                      : 300,
-                                ),
-                                child: SingleChildScrollView(
+              ],
+            ),
+          );
+        }
+
+        if (state is StoryCreationInformationStateSuccess) {
+          Navigator.pushNamed(
+            context,
+            AppRoutes.storyGenerator,
+            arguments: {
+              'characterAge': selectedAge,
+              'language': selectedLanguauge == '' ? 'English' : selectedLanguauge,
+              'storyDetails': state.story,
+              'isArchieve': false,
+            },
+          );
+        }
+      }, builder: (context, state) {
+        return state.maybeWhen(
+          loading: () => Center(
+            child: LoadingAnimationWidget.twistingDots(
+              leftDotColor: const Color(0xFF1A1A3F),
+              rightDotColor: const Color(0xFFEA3799),
+              size: 100,
+            ),
+          ),
+          generating: () => LoadingScreen(),
+          initial: (int credits) => Scaffold(
+            body: LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) {
+                final bool isSmallScreen = constraints.maxWidth < 800;
+                final String backgroundImage = constraints.maxWidth < 550
+                    ? AppImages.backgroundSmall
+                    : AppImages.backgroundLarge;
+
+                return Container(
+                  height: constraints.maxHeight,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(backgroundImage),
+                      fit: BoxFit.fill,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      // Left Side Stepper with Flex 1
+                      if (!isSmallScreen)
+                        Expanded(
+                          flex: 1,
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              color: Colors.transparent,
+                            ),
+                            padding: constraints.maxWidth > 800
+                                ? const EdgeInsets.fromLTRB(80, 20, 40, 20)
+                                : const EdgeInsets.fromLTRB(20, 10, 20, 10),
+                            child: Column(
+                              children: [
+                                InkWell(
+                                  onTap: () => {},
+                                      // Navigator.pushNamed(
+                                      // context, AppRoutes.storyArchive),
                                   child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 10),
-                                    child: StoryInputStepper(
-                                      onStepChanged: (step) =>
-                                          setState(() => _currentStep = step),
-                                      currentStep: _currentStep,
-                                      steps: [
-                                        StepData(
-                                          title: 'Character Information',
-                                          credits: credits,
-                                          content: const Center(
-                                            child: Text(
-                                              'Character Information',
-                                            ),
-                                          ),
-                                        ),
-                                        StepData(
-                                          title: 'Character Details',
-                                          credits: credits,
-                                          content: const Center(
-                                            child: Text(
-                                              'Character Details',
-                                            ),
-                                          ),
-                                        ),
-                                        StepData(
-                                          title: 'Story Information',
-                                          credits: credits,
-                                          content: const Center(
-                                            child: Text(
-                                              'Story Information',
-                                            ),
-                                          ),
-                                        ),
-                                      ],
+                                    padding:
+                                        const EdgeInsets.fromLTRB(0, 0, 0, 10),
+                                    child: Image.asset(
+                                      'assets/images/logo.png',
+                                      fit: BoxFit.contain,
                                     ),
                                   ),
                                 ),
-                              ),
-                              const Spacer(),
-                            ],
+                                const Spacer(),
+                                // Stepper
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxWidth: isSmallScreen
+                                        ? constraints.maxWidth * 0.8
+                                        : 300,
+                                  ),
+                                  child: SingleChildScrollView(
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 10),
+                                      child: StoryInputStepper(
+                                        onStepChanged: (step) =>
+                                            setState(() => _currentStep = step),
+                                        currentStep: _currentStep,
+                                        steps: [
+                                          StepData(
+                                            title: translator.translate('character_information'),
+                                            credits: credits,
+                                            content:  Center(
+                                              child: Text(
+                                                translator.translate('character_information'),
+                                              ),
+                                            ),
+                                          ),
+                                          StepData(
+                                            title: translator.translate('character_details'),
+                                            credits: credits,
+                                            content:  Center(
+                                              child: Text(
+                                                 translator.translate('character_details'),
+                                              ),
+                                            ),
+                                          ),
+                                          StepData(
+                                            title: translator.translate('story_information'),
+                                            credits: credits,
+                                            content:  Center(
+                                              child: Text(
+                                                translator.translate('story_information'),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const Spacer(),
+                              ],
+                            ),
+                          ),
+                        ),
+                      // Right Side Content with Flex 2
+                      Expanded(
+                        flex: 3,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(0, 20, 0, 20),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: constraints.maxWidth,
+                              maxHeight: constraints.maxHeight,
+                            ),
+                            child: _buildStepContent(credits),
                           ),
                         ),
                       ),
-                    // Right Side Content with Flex 2
-                    Expanded(
-                      flex: 3,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(0, 20, 0, 20),
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            maxWidth: constraints.maxWidth,
-                            maxHeight: constraints.maxHeight,
-                          ),
-                          child: _buildStepContent(credits),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
-        ),
-        orElse: () => Container(),
-      );
-    });
+          orElse: () => Container(),
+        );
+      }),
+    );
   }
 
   // To navigate through steps
@@ -342,6 +355,8 @@ class _StoryCreationInformationScreenState
           colors: colors,
           skinColors: skinColors,
           credits: credits,
+          initialSelectedAge: selectedAge,
+          initialSelectedGender: selectedGender,
           onInformationNextButtonPressed: (
             String name,
             String age,

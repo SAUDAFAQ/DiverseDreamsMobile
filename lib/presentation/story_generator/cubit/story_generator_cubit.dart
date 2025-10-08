@@ -31,7 +31,7 @@ class StoryGeneratorCubit extends Cubit<StoryGeneratorState> {
           currentPage: 0,
           currentStory: storyDetails.resultText[0],
           currentImage: storyDetails.imageList?[0] ?? '',
-          isAudioPlaying: false,
+          isAudioPlaying: true,
           totalPages: storyDetails.resultText.length,
         )) {
     _initialize();
@@ -62,13 +62,14 @@ class StoryGeneratorCubit extends Cubit<StoryGeneratorState> {
         currentPage: _currentPage,
         currentStory: _storyTexts[_currentPage],
         currentImage: _imageUrls[_currentPage],
-        isAudioPlaying: _isAudioPlaying,
+        isAudioPlaying: true,
         totalPages: totalPages,
       ));
 
-      // Start first page audio after a small delay
+      // Start background music and first page audio after a small delay
       Future.delayed(const Duration(milliseconds: 500), () async {
-
+        await playBackgroundMusic();
+        await playAudio();
       });
     } catch (e) {
       debugPrint('Initialization error: $e');
@@ -99,17 +100,22 @@ class StoryGeneratorCubit extends Cubit<StoryGeneratorState> {
   }
 
   Future<void> _configureAudioSession() async {
-    final session = await AudioSession.instance;
-    await session.configure(const AudioSessionConfiguration(
-      avAudioSessionCategory: AVAudioSessionCategory.playback,
-      avAudioSessionCategoryOptions: AVAudioSessionCategoryOptions.duckOthers,
-      avAudioSessionMode: AVAudioSessionMode.spokenAudio,
-      androidAudioAttributes: AndroidAudioAttributes(
-        contentType: AndroidAudioContentType.speech,
-        usage: AndroidAudioUsage.assistant,
-      ),
-    ));
-    await session.setActive(true);
+    try {
+      final session = await AudioSession.instance;
+      await session.configure(const AudioSessionConfiguration(
+        avAudioSessionCategory: AVAudioSessionCategory.playback,
+        avAudioSessionCategoryOptions: AVAudioSessionCategoryOptions.duckOthers,
+        avAudioSessionMode: AVAudioSessionMode.spokenAudio,
+        androidAudioAttributes: AndroidAudioAttributes(
+          contentType: AndroidAudioContentType.music,
+          usage: AndroidAudioUsage.media,
+        ),
+      ));
+      await session.setActive(true);
+      debugPrint('Audio session configured successfully');
+    } catch (e) {
+      debugPrint('Audio session configuration error: $e');
+    }
   }
 
   Future<void> playBackgroundMusic() async {
@@ -128,6 +134,7 @@ class StoryGeneratorCubit extends Cubit<StoryGeneratorState> {
         await _audioPlayer.setUrl(_audioUrls[_currentPage]);
         await _audioPlayer.play();
         _isAudioPlaying = true;
+        _isChangingPage = false;
 
         emit(StoryGeneratorLoaded(
           currentPage: _currentPage,
@@ -147,7 +154,7 @@ class StoryGeneratorCubit extends Cubit<StoryGeneratorState> {
     try {
       await _audioPlayer.pause();
       await audioManager.pauseBackgroundMusic();
-      audioManager.stopBackgroundMusic();
+      await audioManager.stopBackgroundMusic();
       _isAudioPlaying = false;
 
       emit(StoryGeneratorLoaded(
@@ -276,6 +283,7 @@ class StoryGeneratorCubit extends Cubit<StoryGeneratorState> {
       await _audioPlayer.stop();
       await audioManager.stopBackgroundMusic();
       await audioManager.pauseBackgroundMusic();
+      await audioManager.dispose();
     } catch (e) {
       debugPrint('Error stopping audio: $e');
     }

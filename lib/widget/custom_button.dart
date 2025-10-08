@@ -23,7 +23,7 @@ class CustomTextIconButton extends StatelessWidget {
          this.isIconRightSide  = true,
         required this.whiteBorderRadius,
         required this.textStyle,
-        required this.iconName,
+         this.iconName = "",
         required this.isIcon,
         required this.isTextOnly,
 
@@ -32,6 +32,11 @@ class CustomTextIconButton extends StatelessWidget {
         required this.onTap});
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    double effectiveWidth = width ??
+        (screenWidth > 600
+            ? 220.0
+            : screenWidth * 0.9); // Max 90% of screen width on small screens
 
     return Container(
       padding: EdgeInsets.all(4),
@@ -48,7 +53,7 @@ class CustomTextIconButton extends StatelessWidget {
       ),
       child: Container(
         height: height,
-        width: width,
+        width: effectiveWidth,
         decoration: BoxDecoration(color: buttonColor,
           boxShadow: [
             BoxShadow(

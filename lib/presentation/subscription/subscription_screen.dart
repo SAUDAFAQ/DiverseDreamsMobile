@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
-import 'package:webview_flutter/webview_flutter.dart';
 import '../../widget/pricing_plan_card.dart';
 import '../utils/color_utils.dart';
 import '../utils/config.dart';
