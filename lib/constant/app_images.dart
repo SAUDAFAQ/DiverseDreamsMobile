@@ -32,6 +32,7 @@ class AppImages {
   static const backgroundSmall =  'assets/images/background_small.png';
   static const backgroundLarge =  'assets/images/background_image_large.png';
   static const homePageBackground =  'assets/images/home_page_background.png';
+  static const appBg =  'assets/icons/mobile/bg_storygenerator_mobile.png';
 
 
 }

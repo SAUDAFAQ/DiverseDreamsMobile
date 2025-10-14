@@ -1,3 +1,4 @@
+import 'package:diverse_dream/widget/fluid_press_button.dart';
 import 'package:flutter/material.dart';
 
 import '../../constant/app_colors.dart';
@@ -67,7 +68,6 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
   bool isStoryGeneratorUserJourney = false;
   final translator = TranslationManager();
 
-
   void _onHairStyleSelected(String hairStyle) {
     widget.onSelectedHairStyle(hairStyle);
     setState(() {
@@ -116,9 +116,10 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
         final screenHeight = MediaQuery.of(context).size.height;
 
         // Calculate dynamic padding and dimensions based on screen size
-        final double horizontalPadding = constraints.maxWidth > 900
-            ? 100
-            : constraints.maxWidth > 800
+        final double horizontalPadding =
+            constraints.maxWidth > 900
+                ? 100
+                : constraints.maxWidth > 800
                 ? 60
                 : 20; // Adjust padding for large, medium, and small screens
         final double maxWidth =
@@ -135,8 +136,9 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                 constraints: BoxConstraints(maxWidth: maxWidth),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white
-                        .withOpacity(0.6), // Semi-transparent background
+                    color: Colors.white.withOpacity(
+                      0.6,
+                    ), // Semi-transparent background
                     borderRadius: BorderRadius.circular(12), // Rounded corners
                   ),
                   child: Column(
@@ -153,13 +155,15 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                             // );
                           },
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment
-                                .end, // Aligns children to the end (right)
+                            mainAxisAlignment:
+                                MainAxisAlignment
+                                    .end, // Aligns children to the end (right)
                             children: [
                               SizedBox(
-                                width: MediaQuery.of(context).size.width > 600
-                                    ? 230
-                                    : 210, // Responsive width
+                                width:
+                                    MediaQuery.of(context).size.width > 600
+                                        ? 230
+                                        : 210, // Responsive width
                                 child: CreditsWidget(
                                   usedCredits:
                                       widget.credits, // Example used credits
@@ -171,16 +175,22 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                         ),
                       ),
                       Container(
-                        padding: constraints.maxWidth <= 500
-                            ? const EdgeInsets.fromLTRB(15, 0, 15, 20)
-                            : EdgeInsets.fromLTRB(
-                                horizontalPadding, 0, horizontalPadding, 20),
+                        padding:
+                            constraints.maxWidth <= 500
+                                ? const EdgeInsets.fromLTRB(15, 0, 15, 20)
+                                : EdgeInsets.fromLTRB(
+                                  horizontalPadding,
+                                  0,
+                                  horizontalPadding,
+                                  20,
+                                ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             SizedBox(
-                                height: isStoryGeneratorUserJourney ? 0 : 32),
+                              height: isStoryGeneratorUserJourney ? 0 : 32,
+                            ),
                             RichText(
                               text: TextSpan(
                                 children: [
@@ -208,61 +218,65 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                             const SizedBox(height: 11),
                             constraints.maxWidth <= 500
                                 ? Wrap(
-                                    spacing: 8,
-                                    runSpacing: 8,
-                                    children:
-                                        widget.hairStyle.entries.map((entry) {
-                                      return ConstrainedBox(
-                                        constraints: const BoxConstraints(
-                                          maxWidth: 100,
-                                        ),
-                                        child: CustomChoiceChip(
-                                          icon: entry.key,
-                                          isSelected:
-                                              selectedHairStyle == entry.value,
-                                          onSelected: () =>
-                                              _onHairStyleSelected(entry.value),
-                                        ),
-                                      );
-                                    }).toList(),
-                                  )
-                                : Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      Wrap(
-                                        spacing: 20,
-                                        runSpacing: 10,
-                                        children: widget.hairStyle.entries
-                                            .map((entry) {
-                                          return ConstrainedBox(
-                                            constraints: BoxConstraints(
-                                              maxWidth:
-                                                  constraints.maxWidth > 800
-                                                      ? 200
-                                                      : 100,
-                                            ),
-                                            child: CustomChoiceChip(
-                                              icon: entry.key,
-                                              isSelected: selectedHairStyle ==
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children:
+                                      widget.hairStyle.entries.map((entry) {
+                                        return ConstrainedBox(
+                                          constraints: const BoxConstraints(
+                                            maxWidth: 100,
+                                          ),
+                                          child: CustomChoiceChip(
+                                            icon: entry.key,
+                                            isSelected:
+                                                selectedHairStyle ==
+                                                entry.value,
+                                            onSelected:
+                                                () => _onHairStyleSelected(
                                                   entry.value,
-                                              onSelected: () =>
-                                                  _onHairStyleSelected(
-                                                      entry.value),
-                                            ),
-                                          );
-                                        }).toList(),
+                                                ),
+                                          ),
+                                        );
+                                      }).toList(),
+                                )
+                                : Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Wrap(
+                                      spacing: 20,
+                                      runSpacing: 10,
+                                      children:
+                                          widget.hairStyle.entries.map((entry) {
+                                            return ConstrainedBox(
+                                              constraints: BoxConstraints(
+                                                maxWidth:
+                                                    constraints.maxWidth > 800
+                                                        ? 200
+                                                        : 100,
+                                              ),
+                                              child: CustomChoiceChip(
+                                                icon: entry.key,
+                                                isSelected:
+                                                    selectedHairStyle ==
+                                                    entry.value,
+                                                onSelected:
+                                                    () => _onHairStyleSelected(
+                                                      entry.value,
+                                                    ),
+                                              ),
+                                            );
+                                          }).toList(),
+                                    ),
+                                    const SizedBox(width: 16),
+                                    Expanded(
+                                      child: CustomTextField(
+                                        controller: widget.hairStyleController,
+                                        labelText: "Other (Please specify)",
+                                        width: 250,
                                       ),
-                                      const SizedBox(width: 16),
-                                      Expanded(
-                                        child: CustomTextField(
-                                          controller:
-                                              widget.hairStyleController,
-                                          labelText: "Other (Please specify)",
-                                          width: 250,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                    ),
+                                  ],
+                                ),
                             const SizedBox(height: 32),
                             RichText(
                               text: TextSpan(
@@ -291,67 +305,72 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                             const SizedBox(height: 7),
                             isMobileView
                                 ? Wrap(
-                                    spacing: 8,
-                                    runSpacing: 8,
-                                    children:
-                                        widget.hairColors.entries.map((entry) {
-                                      final color = entry.key;
-                                      final colorName = entry.value;
-                                      final index = widget.hairColors.keys
-                                          .toList()
-                                          .indexOf(color);
-                                      return ColorBox(
-                                        color: color,
-                                        isSelected:
-                                            index == selectedHairColorIndex,
-                                        onTap: () {
-                                          setState(() {
-                                            selectedHairColorIndex = index;
-                                          });
-                                          widget.onSelectedHairColor(colorName);
-                                        },
-                                      );
-                                    }).toList(),
-                                  )
-                                : Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      ...widget.hairColors.entries.map((entry) {
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children:
+                                      widget.hairColors.entries.map((entry) {
                                         final color = entry.key;
                                         final colorName = entry.value;
                                         final index = widget.hairColors.keys
                                             .toList()
                                             .indexOf(color);
-
                                         return ColorBox(
                                           color: color,
                                           isSelected:
                                               index == selectedHairColorIndex,
                                           onTap: () {
                                             setState(() {
-                                              selectedHairColorIndex =
-                                                  index; // Update selected color index
+                                              selectedHairColorIndex = index;
                                             });
                                             widget.onSelectedHairColor(
-                                                colorName); // Use the color name
+                                              colorName,
+                                            );
                                           },
                                         );
-                                      }),
-                                      const SizedBox(
-                                          width:
-                                              16), // Add spacing before the TextField
-                                      Expanded(
-                                        child: CustomTextField(
-                                          controller:
-                                              widget.hairColorController,
-                                          labelText: translator.translate('other_please_specify'),
-                                          width: constraints.maxWidth > 800
-                                              ? 300
-                                              : constraints.maxWidth * 0.7,
+                                      }).toList(),
+                                )
+                                : Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    ...widget.hairColors.entries.map((entry) {
+                                      final color = entry.key;
+                                      final colorName = entry.value;
+                                      final index = widget.hairColors.keys
+                                          .toList()
+                                          .indexOf(color);
+
+                                      return ColorBox(
+                                        color: color,
+                                        isSelected:
+                                            index == selectedHairColorIndex,
+                                        onTap: () {
+                                          setState(() {
+                                            selectedHairColorIndex =
+                                                index; // Update selected color index
+                                          });
+                                          widget.onSelectedHairColor(
+                                            colorName,
+                                          ); // Use the color name
+                                        },
+                                      );
+                                    }),
+                                    const SizedBox(
+                                      width: 16,
+                                    ), // Add spacing before the TextField
+                                    Expanded(
+                                      child: CustomTextField(
+                                        controller: widget.hairColorController,
+                                        labelText: translator.translate(
+                                          'other_please_specify',
                                         ),
+                                        width:
+                                            constraints.maxWidth > 800
+                                                ? 300
+                                                : constraints.maxWidth * 0.7,
                                       ),
-                                    ],
-                                  ),
+                                    ),
+                                  ],
+                                ),
                             const SizedBox(height: 32),
                             RichText(
                               text: TextSpan(
@@ -380,10 +399,34 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                             const SizedBox(height: 7),
                             constraints.maxWidth <= 500
                                 ? Wrap(
-                                    spacing: 8,
-                                    runSpacing: 8,
-                                    children:
-                                        widget.eyeColors.entries.map((entry) {
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children:
+                                      widget.eyeColors.entries.map((entry) {
+                                        final color = entry.key;
+                                        final colorName = entry.value;
+                                        final index = widget.eyeColors.keys
+                                            .toList()
+                                            .indexOf(color);
+                                        return ColorBox(
+                                          color: color,
+                                          isSelected:
+                                              index == selectedEyeColorIndex,
+                                          onTap: () {
+                                            setState(() {
+                                              selectedEyeColorIndex = index;
+                                            });
+                                            widget.onSelectedEyeColor(
+                                              colorName,
+                                            );
+                                          },
+                                        );
+                                      }).toList(),
+                                )
+                                : Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    ...widget.eyeColors.entries.map((entry) {
                                       final color = entry.key;
                                       final colorName = entry.value;
                                       final index = widget.eyeColors.keys
@@ -400,45 +443,24 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                                           widget.onSelectedEyeColor(colorName);
                                         },
                                       );
-                                    }).toList(),
-                                  )
-                                : Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      ...widget.eyeColors.entries.map((entry) {
-                                        final color = entry.key;
-                                        final colorName = entry.value;
-                                        final index = widget.eyeColors.keys
-                                            .toList()
-                                            .indexOf(color);
-                                        return ColorBox(
-                                          color: color,
-                                          isSelected:
-                                              index == selectedEyeColorIndex,
-                                          onTap: () {
-                                            setState(() {
-                                              selectedEyeColorIndex = index;
-                                            });
-                                            widget
-                                                .onSelectedEyeColor(colorName);
-                                          },
-                                        );
-                                      }),
-                                      if (!isMobileView) ...[
-                                        const SizedBox(width: 16),
-                                        Expanded(
-                                          child: CustomTextField(
-                                            controller:
-                                                widget.eyeColorController,
-                                            labelText: translator.translate('other_please_specify'),
-                                            width: constraints.maxWidth > 800
-                                                ? 300
-                                                : constraints.maxWidth * 0.7,
+                                    }),
+                                    if (!isMobileView) ...[
+                                      const SizedBox(width: 16),
+                                      Expanded(
+                                        child: CustomTextField(
+                                          controller: widget.eyeColorController,
+                                          labelText: translator.translate(
+                                            'other_please_specify',
                                           ),
+                                          width:
+                                              constraints.maxWidth > 800
+                                                  ? 300
+                                                  : constraints.maxWidth * 0.7,
                                         ),
-                                      ],
+                                      ),
                                     ],
-                                  ),
+                                  ],
+                                ),
                             const SizedBox(height: 32),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.start,
@@ -446,8 +468,9 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                                 TextTooltip(
                                   label: translator.translate('unique_traits'),
                                   fontSize: screenWidth > 800 ? 16 : 14,
-                                  tooltipMessage:
-                                  translator.translate('please_provide_details_in_story_idea_section'),
+                                  tooltipMessage: translator.translate(
+                                    'please_provide_details_in_story_idea_section',
+                                  ),
                                   hexColor: '#424376',
                                   screenWidth: screenWidth,
                                 ),
@@ -460,8 +483,9 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                                       options: widget.superPowers,
                                       value: selectedOption,
                                       onChanged: (superPower) {
-                                        widget
-                                            .onSelectedSuperPower(superPower!);
+                                        widget.onSelectedSuperPower(
+                                          superPower!,
+                                        );
                                         setState(() {
                                           selectedOption = superPower;
                                         });
@@ -487,10 +511,13 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                                 Expanded(
                                   child: CustomTextField(
                                     controller: widget.extraDetailsController,
-                                    labelText: translator.translate('extra_visual_details_example'),
-                                    width: constraints.maxWidth > 800
-                                        ? 300
-                                        : constraints.maxWidth * 0.7,
+                                    labelText: translator.translate(
+                                      'extra_visual_details_example',
+                                    ),
+                                    width:
+                                        constraints.maxWidth > 800
+                                            ? 300
+                                            : constraints.maxWidth * 0.7,
                                   ),
                                 ),
                               ],
@@ -502,46 +529,55 @@ class _CharacterDetailstepState extends State<CharacterDetailstep> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-
-
                                   Align(
                                     alignment: Alignment.centerLeft,
-                                    child: CustomTextIconButton(
-                                        buttonName:  AppStrings.back,
-                                        isIconRightSide: false,
-                                        iconName: AppImages.arrowLeftIcon,
-                                        isIcon: false,
-                                        isTextOnly: false,
-                                        whiteBorderRadius: BorderRadius.circular(14),
-                                        height: 40,
-                                        width: constraints.maxWidth > 500 ? 100.0 : 120,
-                                        buttonColor: AppColors.darkPinkClr,
-                                        textStyle: AppTextStyle.textStyleTwentyW700WhiteClr,
-                                        borderRadius: BorderRadius.circular(15),
-                                        onTap: widget.onBackButtonPressed,
+                                    child: FluidPressButton(
+                                      width: 110,
+                                      height: 45,
+                                      topColor: hexToColor('#5B5D9E'),
+                                      bottomColor: hexToColor('#424376'),
+                                      borderColor: hexToColor('#363865'),
+                                      borderRadius: 15,
+                                      child: () {
+                                        return Center(
+                                          child: Text(
+                                            AppStrings.back,
+                                            style:
+                                                AppTextStyle
+                                                    .textStyleTwentyW700WhiteClr,
+                                          ),
+                                        );
+                                      },
+                                      onPressed: () async {
+                                        widget.onBackButtonPressed();
+                                      },
                                     ),
                                   ),
 
-
-
-
-
-                              Align(
-                                alignment: Alignment.centerRight,
-                                child: CustomTextIconButton(
-                                    buttonName:  AppStrings.next,
-                                    iconName: AppImages.arrowRightIcon,
-                                    isIcon: false,
-                                    isTextOnly: false,
-                                    whiteBorderRadius: BorderRadius.circular(14),
-                                    height: 40,
-                                    width: constraints.maxWidth > 500 ? 100.0 : 120,
-                                    buttonColor: AppColors.darkPinkClr,
-                                    textStyle: AppTextStyle.textStyleTwentyW700WhiteClr,
-                                    borderRadius: BorderRadius.circular(15),
-                                    onTap:  widget.onNextButtonPressed
-                                ),
-                              ),
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: FluidPressButton(
+                                      width: 110,
+                                      height: 45,
+                                      topColor: hexToColor('#5B5D9E'),
+                                      bottomColor: hexToColor('#424376'),
+                                      borderColor: hexToColor('#363865'),
+                                      borderRadius: 15,
+                                      child: () {
+                                        return Center(
+                                          child: Text(
+                                            AppStrings.next,
+                                            style:
+                                                AppTextStyle
+                                                    .textStyleTwentyW700WhiteClr,
+                                          ),
+                                        );
+                                      },
+                                      onPressed: () async {
+                                        widget.onNextButtonPressed();
+                                      },
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),

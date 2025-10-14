@@ -36,6 +36,18 @@ class _QuizLoadingScreenState extends State<QuizLoadingScreen>
   void initState() {
     super.initState();
 
+    // Book animation controller
+    _bookController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    );
+
+    // Page turning animation controller
+    _pageController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600),
+    );
+
     // Floating animation for elements
     _floatController = AnimationController(
       vsync: this,
@@ -91,6 +103,8 @@ class _QuizLoadingScreenState extends State<QuizLoadingScreen>
     _bookController.dispose();
     _pageController.dispose();
     _magicController.dispose();
+    _floatController.dispose();
+    _rotateController.dispose();
     _wordTimer?.cancel();
     super.dispose();
   }

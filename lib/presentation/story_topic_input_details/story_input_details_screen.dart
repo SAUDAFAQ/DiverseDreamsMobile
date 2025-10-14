@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_print
 
-import 'package:diverse_dream/presentation/auth_screen/login_signup_screen.dart';
+import 'package:diverse_dream/presentation/login/login_signup_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
@@ -36,7 +36,7 @@ class _StoryInputDetailsScreenState extends State<StoryInputDetailsScreen> {
   String? base64Image;
   bool isLoading = false; // Initially set to false
   String? filename;
-  String keyforapi = globalApiKey;
+  String keyforapi = openApiKey;
   bool isAudioSetupDone = false;
   List<String> topics = [];
   List<String> motivationOptions = [];

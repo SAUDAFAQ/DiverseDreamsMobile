@@ -2,14 +2,16 @@ import 'dart:async';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:diverse_dream/model/model_story.dart';
 import 'package:diverse_dream/presentation/story_generator/cubit/story_generator_states.dart';
+import 'package:diverse_dream/presentation/utils/manager/audio_manager.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../model/model_story.dart';
-import '../../utils/manager/audio_manager.dart';
+
 
 class StoryGeneratorCubit extends Cubit<StoryGeneratorState> {
   final StoryModel storyDetails;
@@ -25,6 +27,8 @@ class StoryGeneratorCubit extends Cubit<StoryGeneratorState> {
   final bool _isAutoPlayEnabled = true;
   bool _isChangingPage = false;
   StreamSubscription? _playerStateSubscription;
+    // Add this to your cubit or screen state
+  final Map<String, ImageProvider> _imageCache = {};
 
   StoryGeneratorCubit(this.storyDetails, this.language)
       : super(StoryGeneratorLoaded(
@@ -75,6 +79,35 @@ class StoryGeneratorCubit extends Cubit<StoryGeneratorState> {
       debugPrint('Initialization error: $e');
       emit(const StoryGeneratorError(message: 'Initialization failed'));
     }
+  }
+
+  Future<void> preloadAllImages() async {
+  List<String> imageList = storyDetails.imageList ?? [];
+  for (final url in imageList) {
+    await preloadImage(url);
+  }
+}
+
+  Future<void> preloadImage(String url) async {
+    if (_imageCache.containsKey(url)) return;
+
+    final completer = Completer<void>();
+    final image = NetworkImage(url);
+
+    image.resolve(ImageConfiguration()).addListener(
+          ImageStreamListener(
+            (info, _) {
+              _imageCache[url] = image;
+              completer.complete();
+            },
+            onError: (e, stackTrace) {
+              debugPrint('Image load failed: $e');
+              completer.complete();
+            },
+          ),
+        );
+
+    return completer.future;
   }
 
   Future<void> safeNextPage() async {

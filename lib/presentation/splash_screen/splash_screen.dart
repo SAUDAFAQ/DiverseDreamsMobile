@@ -1,11 +1,11 @@
 import 'package:diverse_dream/constant/app_colors.dart';
+import 'package:diverse_dream/constant/app_images.dart';
+import 'package:diverse_dream/routes/routes.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'
     show SystemChrome, SystemUiMode, SystemUiOverlay;
 
-import '../../constant/app_images.dart';
-import '../../routes/routes.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

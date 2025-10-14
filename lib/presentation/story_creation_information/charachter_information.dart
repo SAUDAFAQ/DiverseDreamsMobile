@@ -1,4 +1,5 @@
 import 'package:diverse_dream/constant/app_images.dart';
+import 'package:diverse_dream/widget/fluid_press_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
@@ -16,7 +17,7 @@ import '../utils/color_utils.dart';
 
 class CharacterInformationStep extends StatefulWidget {
   final Function(String, String, String, String)
-      onInformationNextButtonPressed; // Callback signature
+  onInformationNextButtonPressed; // Callback signature
   final TextEditingController characterNameController;
   final TextEditingController otherGenderController;
   final ValueChanged<String> onSelectedAge;
@@ -54,7 +55,8 @@ class CharacterInformationStep extends StatefulWidget {
   });
 
   @override
-  _CharacterInformationStepState createState() => _CharacterInformationStepState();
+  _CharacterInformationStepState createState() =>
+      _CharacterInformationStepState();
 }
 
 class _CharacterInformationStepState extends State<CharacterInformationStep> {
@@ -116,9 +118,10 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
         final double titleFontSize = constraints.maxWidth <= 500 ? 14 : 16;
 
         // Calculate dynamic padding and dimensions based on screen size
-        final double horizontalPadding = constraints.maxWidth > 900
-            ? 100
-            : constraints.maxWidth > 800
+        final double horizontalPadding =
+            constraints.maxWidth > 900
+                ? 100
+                : constraints.maxWidth > 800
                 ? 60
                 : 20; // Adjust padding for large, medium, and small screens
         final double maxWidth =
@@ -136,8 +139,9 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                 ),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white
-                        .withOpacity(0.6), // Semi-transparent background
+                    color: Colors.white.withOpacity(
+                      0.6,
+                    ), // Semi-transparent background
                     borderRadius: BorderRadius.circular(12), // Rounded corners
                   ),
                   child: Column(
@@ -154,13 +158,15 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                             // );
                           },
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment
-                                .end, // Aligns children to the end (right)
+                            mainAxisAlignment:
+                                MainAxisAlignment
+                                    .end, // Aligns children to the end (right)
                             children: [
                               SizedBox(
-                                width: MediaQuery.of(context).size.width > 600
-                                    ? 230
-                                    : 210, // Responsive width
+                                width:
+                                    MediaQuery.of(context).size.width > 600
+                                        ? 230
+                                        : 210, // Responsive width
                                 child: CreditsWidget(
                                   usedCredits:
                                       widget.credits, // Example used credits
@@ -172,24 +178,31 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                         ),
                       ),
                       Container(
-                        padding: constraints.maxWidth <= 500
-                            ? const EdgeInsets.fromLTRB(15, 0, 15, 10)
-                            : EdgeInsets.fromLTRB(
-                                horizontalPadding, 0, horizontalPadding, 10),
+                        padding:
+                            constraints.maxWidth <= 500
+                                ? const EdgeInsets.fromLTRB(15, 0, 15, 10)
+                                : EdgeInsets.fromLTRB(
+                                  horizontalPadding,
+                                  0,
+                                  horizontalPadding,
+                                  10,
+                                ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize:
                               MainAxisSize.min, // Allows flexible height
                           children: [
                             SizedBox(
-                                height: isStoryGeneratorUserJourney ? 0 : 32),
+                              height: isStoryGeneratorUserJourney ? 0 : 32,
+                            ),
 
                             Text.rich(
                               TextSpan(
                                 children: [
                                   TextSpan(
-                                    text: translator
-                                        .translate('enter_character_name'),
+                                    text: translator.translate(
+                                      'enter_character_name',
+                                    ),
                                     style: TextStyle(
                                       fontFamily: 'Playpensans',
                                       fontSize: titleFontSize,
@@ -212,7 +225,9 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                             CustomTextField(
                               width: maxWidth,
                               controller: widget.characterNameController,
-                              labelText: translator.translate('enter_your_character_name'),
+                              labelText: translator.translate(
+                                'enter_your_character_name',
+                              ),
                             ),
                             const SizedBox(height: 32),
                             Text.rich(
@@ -243,25 +258,28 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                               spacing: constraints.maxWidth > 600 ? 20 : 10,
                               runSpacing:
                                   10, // Add spacing between rows for small screens
-                              children: [
-                                '0-2 ${translator.translate('years')}',
-                                '3-5 ${translator.translate('years')}',
-                                '6-8 ${translator.translate('years')}',
-                                '9-12 ${translator.translate('years')}',
-                              ].map((age) {
-                                return ConstrainedBox(
-                                  constraints: BoxConstraints(
-                                    maxWidth: constraints.maxWidth > 800
-                                        ? 220
-                                        : (constraints.maxWidth / 2) - 30,
-                                  ),
-                                  child: CustomChoiceChip(
-                                    text: age,
-                                    isSelected: selectedAge == age,
-                                    onSelected: () => _onAgeSelected(age),
-                                  ),
-                                );
-                              }).toList(),
+                              children:
+                                  [
+                                    '0-2 ${translator.translate('years')}',
+                                    '3-5 ${translator.translate('years')}',
+                                    '6-8 ${translator.translate('years')}',
+                                    '9-12 ${translator.translate('years')}',
+                                  ].map((age) {
+                                    return ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        maxWidth:
+                                            constraints.maxWidth > 800
+                                                ? 220
+                                                : (constraints.maxWidth / 2) -
+                                                    30,
+                                      ),
+                                      child: CustomChoiceChip(
+                                        text: age,
+                                        isSelected: selectedAge == age,
+                                        onSelected: () => _onAgeSelected(age),
+                                      ),
+                                    );
+                                  }).toList(),
                             ),
                             const SizedBox(height: 32),
                             Text.rich(
@@ -299,14 +317,14 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                                     CustomChoiceChip(
                                       icon: AppImages.boyLottie,
                                       isSelected: selectedGender == "Boy",
-                                      onSelected: () =>
-                                          _onGenderSelected("Boy"),
+                                      onSelected:
+                                          () => _onGenderSelected("Boy"),
                                     ),
                                     CustomChoiceChip(
                                       icon: AppImages.girlLottie,
                                       isSelected: selectedGender == "Girl",
-                                      onSelected: () =>
-                                          _onGenderSelected("Girl"),
+                                      onSelected:
+                                          () => _onGenderSelected("Girl"),
                                     ),
                                   ],
                                 ),
@@ -340,40 +358,42 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                             // Modified skin tone section for mobile
                             constraints.maxWidth <= 500
                                 ? Wrap(
-                                    spacing: 8,
-                                    runSpacing: 8,
-                                    children: List.generate(
-                                      widget.colors.length,
-                                      (index) => ColorBox(
-                                        color: widget.colors[index],
-                                        isSelected: index == selectedIndex,
-                                        onTap: () {
-                                          setState(() {
-                                            widget.onSelectedSkinColor(
-                                                widget.skinColors[index]);
-                                            selectedIndex = index;
-                                          });
-                                        },
-                                      ),
-                                    ),
-                                  )
-                                : Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: List.generate(
-                                      widget.colors.length,
-                                      (index) => ColorBox(
-                                        color: widget.colors[index],
-                                        isSelected: index == selectedIndex,
-                                        onTap: () {
-                                          setState(() {
-                                            widget.onSelectedSkinColor(
-                                                widget.skinColors[index]);
-                                            selectedIndex = index;
-                                          });
-                                        },
-                                      ),
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: List.generate(
+                                    widget.colors.length,
+                                    (index) => ColorBox(
+                                      color: widget.colors[index],
+                                      isSelected: index == selectedIndex,
+                                      onTap: () {
+                                        setState(() {
+                                          widget.onSelectedSkinColor(
+                                            widget.skinColors[index],
+                                          );
+                                          selectedIndex = index;
+                                        });
+                                      },
                                     ),
                                   ),
+                                )
+                                : Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: List.generate(
+                                    widget.colors.length,
+                                    (index) => ColorBox(
+                                      color: widget.colors[index],
+                                      isSelected: index == selectedIndex,
+                                      onTap: () {
+                                        setState(() {
+                                          widget.onSelectedSkinColor(
+                                            widget.skinColors[index],
+                                          );
+                                          selectedIndex = index;
+                                        });
+                                      },
+                                    ),
+                                  ),
+                                ),
                             const SizedBox(height: 32),
                             Row(
                               children: [
@@ -406,36 +426,76 @@ class _CharacterInformationStepState extends State<CharacterInformationStep> {
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: CustomTextField(
-                                        controller: widget.bodyTypeController,
-                                        labelText: translator
-                                            .translate('other_please_specify'),
-                                        width: 25),
+                                      controller: widget.bodyTypeController,
+                                      labelText: translator.translate(
+                                        'other_please_specify',
+                                      ),
+                                      width: 25,
+                                    ),
                                   ),
                                 ],
                               ],
                             ),
                             SizedBox(height: screenWidth > 800 ? 28 : 24),
 
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: CustomTextIconButton(
-                                  buttonName:  AppStrings.next,
-                                  iconName: AppImages.arrowRightIcon,
-                                  isIcon: false,
-                                  isTextOnly: false,
-                                  whiteBorderRadius: BorderRadius.circular(14),
-                                  height: 40,
-                                  width: constraints.maxWidth > 500 ? 100.0 : 120,
-                                  buttonColor: AppColors.darkPinkClr,
-                                  textStyle: AppTextStyle.textStyleTwentyW700WhiteClr,
-                                  borderRadius: BorderRadius.circular(15),
-                                  onTap: _onNextButtonPressed
+                            SizedBox(
+                              width: double.infinity,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: FluidPressButton(
+                                      width: 110,
+                                      height: 45,
+                                      topColor: hexToColor('#5B5D9E'),
+                                      bottomColor: hexToColor('#424376'),
+                                      borderColor: hexToColor('#363865'),
+                                      borderRadius: 15,
+                                      child: () {
+                                        return Center(
+                                          child: Text(
+                                            AppStrings.back,
+                                            style:
+                                                AppTextStyle
+                                                    .textStyleTwentyW700WhiteClr,
+                                          ),
+                                        );
+                                      },
+                                      onPressed: () async {
+                                        Navigator.pop(context);
+                                      },
+                                    ),
+                                  ),
+
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: FluidPressButton(
+                                      width: 110,
+                                      height: 45,
+                                      topColor: hexToColor('#5B5D9E'),
+                                      bottomColor: hexToColor('#424376'),
+                                      borderColor: hexToColor('#363865'),
+                                      borderRadius: 15,
+                                      child: () {
+                                        return Center(
+                                          child: Text(
+                                            AppStrings.next,
+                                            style:
+                                                AppTextStyle
+                                                    .textStyleTwentyW700WhiteClr,
+                                          ),
+                                        );
+                                      },
+                                      onPressed: () async {
+                                        _onNextButtonPressed();
+                                      },
+                                    ),
+                                  ),
+                                ],
                               ),
-
-
-
                             ),
-                            SizedBox(height: screenWidth > 800 ? 10 : 8),
                           ],
                         ),
                       ),

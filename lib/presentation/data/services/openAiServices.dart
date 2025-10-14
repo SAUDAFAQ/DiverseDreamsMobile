@@ -1,13 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:dart_openai/dart_openai.dart';
+import 'package:diverse_dream/presentation/utils/config.dart';
 import 'package:http/http.dart' as http;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
 import 'package:uuid/uuid.dart';
-
-import '../../utils/config.dart';
 
 class OpenAIService {
   static final OpenAIService _instance = OpenAIService._internal();
@@ -15,7 +14,7 @@ class OpenAIService {
   String _sessionStyleTemplate = "";
   final String azureApiKey =
       azureOpenAiKey; // Default value to prevent LateInitializationError
-  final String _azureEndpoint = azureOpenAiEndpoint;
+  // final String _azureEndpoint = azureOpenAiEndpoint;
   // final String _apiVersion = "2025-01-01-preview";
 
   OpenAIService._internal();
@@ -98,9 +97,7 @@ class OpenAIService {
                 The main charachter has exaggerated features, such as a large expressive eyes, large and friendly face, and soft, joyful expressions.
                 
                 Do not add any additional visual elements or in a super basic level like 1-2 main items and with simple visual details.
-                
-                There should not be more than 1 characters. Also, The character is alone in the scene.
-                
+                                
                 Here is the story:
                 $story
                 
@@ -122,7 +119,7 @@ class OpenAIService {
       OpenAI.apiKey = _apiKey;
       OpenAIChatCompletionModel chatCompletion =
           await OpenAI.instance.chat.create(
-        model: "o1-mini",
+        model: "gpt-4o-mini",
         messages: requestMessages,
         // temperature: 0.2,
         // maxTokens: 4000,
@@ -166,7 +163,7 @@ class OpenAIService {
           OpenAI.apiKey = _apiKey;
           OpenAIChatCompletionModel chatCompletion =
               await OpenAI.instance.chat.create(
-            model: "o1-mini",
+            model: "gpt-4o-mini",
             messages: requestMessages,
             // temperature: 0.2,
             // maxTokens: 4000,
@@ -213,7 +210,7 @@ class OpenAIService {
       OpenAI.apiKey = _apiKey;
       OpenAIChatCompletionModel chatCompletion =
           await OpenAI.instance.chat.create(
-        model: "o1-mini",
+        model: "gpt-4o-mini",
         messages: requestMessages,
         // temperature: 0.2,
         // maxTokens: 4000,
@@ -341,13 +338,13 @@ Style: Vibrant colors, expressive characters, cinematic lighting, and 3D-rendere
 
 Character Description: ($characterKey) $extractedDetails – Keep identical features, story-appropriate poses, and expressions.
 
-Scene: The Scene should not have more than 1 character, The character is alone in the scene, immersive background, slightly zoomed-in. Reflects: ${_summarizeScene(paragraph)}. Maintain perspective consistency. Only the main character is present.
+Scene: The Scene should have immersive background, slightly zoomed-in. Reflects: ${_summarizeScene(paragraph)}. Maintain perspective consistency. Allow multiple charachters if required.
 
 Technical: 16:9 aspect ratio, 4K resolution, soft shadows, and gradients.
 
 Details: "$paragraph"
 
-Important: Keep visual consistency. No style drift or changes in character appearance.    """;
+Important: Keep visual consistency. No style drift or changes in character appearance.""";
   }
 
   Future<String> _getEnhancedStyleTemplate(List<String> revisedPrompts) async {
@@ -393,131 +390,80 @@ Important: Keep visual consistency. No style drift or changes in character appea
         .join(' ');
   }
 
-  // Future<String?> _generateImageWithRetry(String prompt, int index,
-  //     List<String> revisedPrompts, String newImageStylePrompt,
-  //     {int retryCount = 0}) async {
-  //   const int maxRetries = 4; // Maximum number of retries
-  //   try {
-  //     OpenAI.requestsTimeOut = const Duration(seconds: 60);
-  //     var imageResponse = await OpenAI.instance.image.create(
-  //       prompt: prompt.trim(),
-  //       n: 1,
-  //       size: OpenAIImageSize.size1024,
-  //       model: "dall-e-3",
-  //       responseFormat: OpenAIImageResponseFormat.b64Json,
-  //     );
+ Future<String?> _generateImageWithRetry(String prompt, int index,
+    List<String> revisedPrompts, String newImageStylePrompt,
+    {int retryCount = 0}) async {
+  const int maxRetries = 4;
+  try {
+    // const String openApiKey = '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';
+    
+    final response = await http.post(
+      Uri.parse("https://api.openai.com/v1/images/generations"),
+      headers: {
+        "Authorization": "Bearer $openApiKey",
+        "Content-Type": "application/json",
+      },
+      body: jsonEncode({
+        "model": "gpt-image-1",
+        "prompt": prompt,
+        "n": 1,
+        "size": "1024x1024",
+        "quality": "medium",
+        // Removed "response_format"
+      }),
+    );
 
-  //     String? base64Image = imageResponse.data[0].b64Json;
+    if (response.statusCode != 200) {
+      throw Exception('Failed to generate image: ${response.body}');
+    }
 
-  //     // Handle the image data and save the story data to Firestore
-  //     User? user = FirebaseAuth.instance.currentUser;
-  //     String userId = user!.uid;
+    final decodedResponse = jsonDecode(response.body);
+    final String? base64Image = decodedResponse["data"][0]["b64_json"];
 
-  //     // Decode base64 image data
-  //     Uint8List imageBytes = base64Decode(base64Image ?? "");
+    if (base64Image == null) {
+      throw Exception("No image data found in the response.");
+    }
 
-  //     // Upload image to Firebase Storage
-  //     FirebaseStorage storage = FirebaseStorage.instance;
-  //     Reference ref = storage.ref().child(
-  //         'user_images/$userId/${DateTime.now().millisecondsSinceEpoch}.png');
-  //     UploadTask uploadTask = ref.putData(
-  //       imageBytes,
-  //       SettableMetadata(contentType: 'image/png'),
-  //     );
-  //     TaskSnapshot snapshot = await uploadTask;
-  //     String downloadUrl = await snapshot.ref.getDownloadURL();
+    // Decode base64 image data
+    Uint8List imageBytes = base64Decode(base64Image);
 
-  //     String? imageRevisedPrompt = imageResponse.data.first.revisedPrompt;
-  //     if (imageRevisedPrompt != null) {
-  //       revisedPrompts.add(imageRevisedPrompt);
-  //       if (index == 0) {
-  //         // Update the artistic style prompt after the first iteration of the batch
-  //         newImageStylePrompt =
-  //             await extractArtisticStyleWithGPT(imageRevisedPrompt);
-  //       }
+    // Upload to Firebase Storage
+    User? user = FirebaseAuth.instance.currentUser;
+    String userId = user!.uid;
 
-  //       return downloadUrl; // Return the image URL
-  //     }
-  //   } catch (e) {
-  //     debugPrint('Error generating image for paragraph ${index + 1}: $e');
-  //     if (retryCount < maxRetries) {
-  //       // Retry generating the image
-  //       await Future.delayed(const Duration(seconds: 2));
-  //       return await _generateImageWithRetry(
-  //           prompt, index, revisedPrompts, newImageStylePrompt,
-  //           retryCount: retryCount + 1);
-  //     }
-  //   }
-  //   return null; // Return null in case of error after retries
-  // }
+    FirebaseStorage storage = FirebaseStorage.instance;
+    Reference ref = storage.ref().child(
+        'user_images/$userId/${DateTime.now().millisecondsSinceEpoch}.png');
+    UploadTask uploadTask = ref.putData(
+      imageBytes,
+      SettableMetadata(contentType: 'image/png'),
+    );
+    TaskSnapshot snapshot = await uploadTask;
+    String downloadUrl = await snapshot.ref.getDownloadURL();
 
-  Future<String?> _generateImageWithRetry(String prompt, int index,
-      List<String> revisedPrompts, String newImageStylePrompt,
-      {int retryCount = 0}) async {
-    const int maxRetries = 4; // Maximum number of retries
-    try {
-      final response = await http.post(
-        Uri.parse(
-            "$_azureEndpoint/openai/deployments/dall-e-3/images/generations?api-version=2024-02-01"),
-        headers: {
-          'Content-Type': 'application/json',
-          'api-key': azureApiKey,
-        },
-        body: jsonEncode({
-          "prompt": prompt.trim(),
-          "n": 1,
-          "size": "1024x1024",
-          "response_format": "b64_json",
-        }),
-      );
-
-      if (response.statusCode == 200) {
-        final responseBody = jsonDecode(response.body);
-        String? base64Image = responseBody['data'][0]['b64_json'];
-
-        // Handle the image data and save the story data to Firestore
-        User? user = FirebaseAuth.instance.currentUser;
-        String userId = user!.uid;
-
-        // Decode base64 image data
-        Uint8List imageBytes = base64Decode(base64Image ?? "");
-
-        // Upload image to Firebase Storage
-        FirebaseStorage storage = FirebaseStorage.instance;
-        Reference ref = storage.ref().child(
-            'user_images/$userId/${DateTime.now().millisecondsSinceEpoch}.png');
-        UploadTask uploadTask = ref.putData(
-          imageBytes,
-          SettableMetadata(contentType: 'image/png'),
-        );
-        TaskSnapshot snapshot = await uploadTask;
-        String downloadUrl = await snapshot.ref.getDownloadURL();
-
-        String? imageRevisedPrompt = responseBody['data'][0]['revised_prompt'];
-        if (imageRevisedPrompt != null) {
-          revisedPrompts.add(imageRevisedPrompt);
-          if (index == 0) {
-            // Update the artistic style prompt after the first iteration of the batch
-            newImageStylePrompt =
-                await extractArtisticStyleWithGPT(imageRevisedPrompt);
-          }
-
-          return downloadUrl; // Return the image URL
-        }
-      }
-    } catch (e) {
-      debugPrint('Error generating image for paragraph ${index + 1}: $e');
-      if (retryCount < maxRetries) {
-        // Retry generating the image
-        await Future.delayed(const Duration(seconds: 2));
-        debugPrint('Error: revisedPrompts: $revisedPrompts');
-        return await _generateImageWithRetry(
-            prompt, index, revisedPrompts, newImageStylePrompt,
-            retryCount: retryCount + 1);
+    // GPT-Image-1 does not return revised prompts currently, but we check just in case
+    if (decodedResponse["data"][0]["revised_prompt"] != null) {
+      String? imageRevisedPrompt = decodedResponse["data"][0]["revised_prompt"];
+      revisedPrompts.add(imageRevisedPrompt!);
+      if (index == 0) {
+        newImageStylePrompt =
+            await extractArtisticStyleWithGPT(imageRevisedPrompt);
       }
     }
-    return null; // Return null in case of error after retries
+
+    return downloadUrl;
+  } catch (e) {
+    debugPrint('Error generating image for paragraph ${index + 1}: $e');
+    if (retryCount < maxRetries) {
+      await Future.delayed(const Duration(seconds: 2));
+      return await _generateImageWithRetry(
+          prompt, index, revisedPrompts, newImageStylePrompt,
+          retryCount: retryCount + 1);
+    }
   }
+  return null;
+}
+
 
   Future<String> generateQuizQuestions(
       String story, String characterAge, String language) async {
@@ -596,7 +542,7 @@ $story
       OpenAI.apiKey = _apiKey;
       OpenAIChatCompletionModel chatCompletion =
           await OpenAI.instance.chat.create(
-        model: "o1-mini",
+        model: "gpt-4o-mini",
         messages: requestMessages,
       );
 

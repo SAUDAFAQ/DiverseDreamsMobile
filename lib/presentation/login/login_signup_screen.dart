@@ -1,23 +1,26 @@
 import 'package:confetti/confetti.dart';
+import 'package:diverse_dream/constant/app_colors.dart';
 import 'package:diverse_dream/constant/app_images.dart';
+import 'package:diverse_dream/constant/app_strings.dart';
 import 'package:diverse_dream/constant/app_textstyle.dart';
-import 'package:diverse_dream/presentation/auth_screen/cubit/login_cubit.dart';
-import 'package:diverse_dream/presentation/auth_screen/cubit/login_state.dart';
+import 'package:diverse_dream/presentation/login/cubit/login_cubit.dart';
+import 'package:diverse_dream/presentation/login/cubit/login_state.dart';
+import 'package:diverse_dream/presentation/utils/color_utils.dart';
+import 'package:diverse_dream/routes/routes.dart';
+import 'package:diverse_dream/widget/fluid_press_button.dart';
+import 'package:diverse_dream/widget/text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-
-import '../../constant/app_colors.dart';
-import '../../constant/app_strings.dart';
-import '../../routes/routes.dart';
-import '../../widget/custom_button.dart';
-import '../../widget/text_field.dart';
 
 class LoginSignUpScreen extends StatefulWidget {
   final TextEditingController loginEmailController = TextEditingController();
   final TextEditingController loginPasswordController = TextEditingController();
   final TextEditingController signupEmailController = TextEditingController();
-  final TextEditingController signupPasswordController = TextEditingController();
+  final TextEditingController signupPasswordController =
+      TextEditingController();
+
+  LoginSignUpScreen({super.key});
 
   @override
   State<LoginSignUpScreen> createState() => _LoginSignUpScreenState();
@@ -26,8 +29,9 @@ class LoginSignUpScreen extends StatefulWidget {
 class _LoginSignUpScreenState extends State<LoginSignUpScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  static ConfettiController confettiController =
-  ConfettiController(duration: const Duration(seconds: 10));
+  static ConfettiController confettiController = ConfettiController(
+    duration: const Duration(seconds: 10),
+  );
 
   @override
   void initState() {
@@ -47,54 +51,59 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocConsumer<LoginCubit, LoginState>(
-          listener: (context, state) {
-            state.maybeWhen(
-              orElse: () {},
-              success: (path, isNewUser) {
-                if (state is LoginSuccess) {
-                  if (state.navigationPath == '/orders') {
-                    Navigator.pop(context);
-                    Navigator.pushNamed(
-                      context,
-                      AppRoutes.dashboard,
-                    );
-                  } else if (state.navigationPath ==
-                      '/story-creation-information') {
-                    Navigator.pushNamed(
-                      context,
-                      AppRoutes.storyArchive,
-                    );
-                    if (state.isNewUser) {
-                      _showPopup(context);
+      body: Stack(
+        children: [
+          // Background image
+          Positioned.fill(
+            child: Image.asset(
+              AppImages.appBg,
+              fit: BoxFit.cover,
+            ),
+          ),
+          // Main content
+          BlocConsumer<LoginCubit, LoginState>(
+            listener: (context, state) {
+              state.maybeWhen(
+                orElse: () {},
+                success: (path, isNewUser) {
+                  if (state is LoginSuccess) {
+                    if (state.navigationPath == '/orders') {
+                      Navigator.pop(context);
+                      Navigator.pushNamed(context, AppRoutes.dashboard);
+                    } else if (state.navigationPath ==
+                        '/story-creation-information') {
+                      Navigator.pushNamed(context, AppRoutes.storyArchive);
+                      if (state.isNewUser) {
+                        _showPopup(context);
+                      }
                     }
                   }
-                }
-              },
-              error: (message) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(message)),
-                );
-              },
-            );
-          },
-          builder: (context, state) {
-            return
-              Center(
+                },
+                error: (message) {
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(message)));
+                },
+              );
+            },
+            builder: (context, state) {
+              return Center(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  child: SingleChildScrollView( // Prevents overflow
+                  child: SingleChildScrollView(
+                    // Prevents overflow
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center, // Centers content
+                      mainAxisAlignment:
+                          MainAxisAlignment.center, // Centers content
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Image.asset(AppImages.appLogo),
-                        const SizedBox(height: 20),
+                        Image.asset(AppImages.appLogo, height: 50),
+                        const SizedBox(height: 10),
                         Text(
                           AppStrings.welcomeBack,
                           style: AppTextStyle.textStyleTwentyFiveW500DarkBlueGryClr,
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 60),
 
                         // TabBar Section
                         Container(
@@ -117,7 +126,10 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
                                       AppStrings.login,
                                       style: TextStyle(
                                         fontFamily: 'PlaypenSans',
-                                        color: _tabController.index == 0 ? Colors.white : Colors.black,
+                                        color:
+                                            _tabController.index == 0
+                                                ? Colors.white
+                                                : Colors.black,
                                       ),
                                     ),
                                   ),
@@ -131,7 +143,10 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
                                       AppStrings.signUpCapital,
                                       style: TextStyle(
                                         fontFamily: 'PlaypenSans',
-                                        color: _tabController.index == 1 ? Colors.white : Colors.black,
+                                        color:
+                                            _tabController.index == 1
+                                                ? Colors.white
+                                                : Colors.black,
                                       ),
                                     ),
                                   ),
@@ -149,10 +164,7 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
                           height: 400, // Give a fixed height for scrollable view
                           child: TabBarView(
                             controller: _tabController,
-                            children: [
-                              _buildLoginForm(),
-                              _buildSignUpForm(),
-                            ],
+                            children: [_buildLoginForm(), _buildSignUpForm()],
                           ),
                         ),
                       ],
@@ -160,25 +172,24 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
                   ),
                 ),
               );
-
-          },
+            },
+          ),
+        ],
       ),
     );
   }
-
-
 
   void _showPopup(BuildContext context) {
     confettiController.play(); // Start confetti animation
     showDialog(
       context: context,
       barrierDismissible:
-      true, // Allow dismissing the dialog by tapping outside
+          true, // Allow dismissing the dialog by tapping outside
       builder: (BuildContext context) {
         return Center(
           child: Dialog(
             backgroundColor:
-            Colors.transparent, // Set background to transparent
+                Colors.transparent, // Set background to transparent
             elevation: 0, // Remove elevation for a flat look
             child: Stack(
               alignment: Alignment.center,
@@ -247,20 +258,22 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
                   alignment: Alignment.center,
                   child: ConfettiWidget(
                     confettiController: confettiController,
-                    blastDirectionality: BlastDirectionality
-                        .explosive, // don't specify a direction, blast randomly
+                    blastDirectionality:
+                        BlastDirectionality
+                            .explosive, // don't specify a direction, blast randomly
                     shouldLoop:
-                    true, // start again as soon as the animation is finished
+                        true, // start again as soon as the animation is finished
                     colors: const [
                       Colors.green,
                       Colors.blue,
                       Colors.pink,
                       Colors.orange,
-                      Colors.purple
+                      Colors.purple,
                     ], // manually specify the colors to be used
-                    createParticlePath: context
-                        .read<LoginCubit>()
-                        .drawStar, // define a custom shape/path.
+                    createParticlePath:
+                        context
+                            .read<LoginCubit>()
+                            .drawStar, // define a custom shape/path.
                   ),
                 ),
               ],
@@ -271,56 +284,64 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
     );
   }
 
-
   Widget _buildLoginForm() {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(height: 30,),
-        CustomTextField(
-          width: double.infinity,
-          controller: widget.loginEmailController,
-          obscureText: false,
-          labelText: AppStrings.email,
+        SizedBox(height: 30),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10),
+          child: CustomTextField(
+            width: double.infinity,
+            controller: widget.loginEmailController,
+            obscureText: false,
+            labelText: AppStrings.email,
+          ),
         ),
         const SizedBox(height: 20),
-        CustomTextField(
-          width: double.infinity,
-          controller: widget.loginPasswordController,
-          labelText: AppStrings.password,
-          obscureText: true,
-          showPassword: true,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10),
+          child: CustomTextField(
+            width: double.infinity,
+            controller: widget.loginPasswordController,
+            labelText: AppStrings.password,
+            obscureText: true,
+            showPassword: true,
+          ),
         ),
         const SizedBox(height: 20),
-        CustomTextIconButton(
-            buttonName:  AppStrings.login,
-            iconName: AppImages.arrowRightIcon,
-            isIcon: false,
-            isTextOnly: false,
-            whiteBorderRadius: BorderRadius.circular(14),
-            height: 40,
-            width: 130,
-            buttonColor: AppColors.darkPinkClr,
-            textStyle: AppTextStyle.textStyleTwentyW700WhiteClr,
-            borderRadius: BorderRadius.circular(15),
-            onTap: () {
-              final cubit =
-              context.read<LoginCubit>();
-              cubit.loginWithEmailPassword(
-                widget.loginEmailController.text
-                    .trim(),
-                widget.loginPasswordController
-                    .text
-                    .trim(),
-              );
-
-            }),
+        FluidPressButton(
+          width: 250,
+          height: 50,
+          topColor: hexToColor('#5B5D9E'),
+          bottomColor: hexToColor('#424376'),
+          borderColor: hexToColor('#363865'),
+          borderRadius: 15,
+          child: () {
+            return Center(
+              child: Text(
+                AppStrings.login,
+                style: AppTextStyle.textStyleTwentyW700WhiteClr,
+              ),
+            );
+          },
+          onPressed: () async {
+            final cubit = context.read<LoginCubit>();
+            cubit.loginWithEmailPassword(
+              widget.loginEmailController.text.trim(),
+              widget.loginPasswordController.text.trim(),
+            );
+          },
+        ),
         const SizedBox(height: 20),
         _buildSwitchToSignUp(),
         const SizedBox(height: 20),
         _buildDividerWithOr(),
         const SizedBox(height: 20),
-        _buildGoogleSignInButton(),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20),
+          child: _buildGoogleSignInButton(),
+        ),
       ],
     );
   }
@@ -329,42 +350,50 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(height: 30,),
-        CustomTextField(
-          width: double.infinity,
-          controller: widget.signupEmailController,
-          obscureText: false,
-          labelText: AppStrings.email,
+        SizedBox(height: 30),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10),
+          child: CustomTextField(
+            width: double.infinity,
+            controller: widget.signupEmailController,
+            obscureText: false,
+            labelText: AppStrings.email,
+          ),
         ),
         const SizedBox(height: 20),
-        CustomTextField(
-          width: double.infinity,
-          controller: widget.signupPasswordController,
-          labelText: AppStrings.password,
-          obscureText: true,
-          showPassword: true,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10),
+          child: CustomTextField(
+            width: double.infinity,
+            controller: widget.signupPasswordController,
+            labelText: AppStrings.password,
+            obscureText: true,
+            showPassword: true,
+          ),
         ),
         const SizedBox(height: 20),
-        CustomTextIconButton(
-            buttonName:  AppStrings.signUp,
-            iconName: AppImages.arrowRightIcon,
-            whiteBorderRadius: BorderRadius.circular(14),
-            isIcon: false,
-            isTextOnly: false,
-            height: 40,
-            width: 130,
-            buttonColor: AppColors.darkPinkClr,
-            textStyle: AppTextStyle.textStyleTwentyW700WhiteClr,
-            borderRadius: BorderRadius.circular(15),
-            onTap: () {
-                 final email = widget.signupEmailController.text.trim();
-                  final password =
-    widget.signupPasswordController.text.trim();
-    context
-        .read<LoginCubit>()
-        .signup(email, password);
-    },
+        FluidPressButton(
+          width: 250,
+          height: 50,
+          topColor: hexToColor('#5B5D9E'),
+          bottomColor: hexToColor('#424376'),
+          borderColor: hexToColor('#363865'),
+          borderRadius: 15,
+          child: () {
+            return Center(
+              child: Text(
+                AppStrings.signUp,
+                style: AppTextStyle.textStyleTwentyW700WhiteClr,
+              ),
+            );
+          },
+          onPressed: () async {
+            final email = widget.signupEmailController.text.trim();
+            final password = widget.signupPasswordController.text.trim();
+            context.read<LoginCubit>().signup(email, password);
+          },
         ),
+
         const SizedBox(height: 20),
         _buildDividerWithOr(),
         const SizedBox(height: 20),
@@ -379,7 +408,7 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
       children: [
         Text(
           AppStrings.dontHaveAnAccount,
-          style: AppTextStyle.textStyleFourteenW300PinkClr
+          style: AppTextStyle.textStyleFourteenW300PinkClr,
         ),
         GestureDetector(
           onTap: () {
@@ -404,7 +433,10 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
     return Row(
       children: [
         Expanded(
-          child: Divider(thickness: 1.0, color: AppColors.greyClr.withOpacity(0.2)),
+          child: Divider(
+            thickness: 1.0,
+            color: AppColors.greyClr.withOpacity(0.2),
+          ),
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 10),
@@ -414,15 +446,18 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
           ),
         ),
         Expanded(
-          child: Divider(thickness: 1.0, color: AppColors.greyClr.withOpacity(0.2)),
+          child: Divider(
+            thickness: 1.0,
+            color: AppColors.greyClr.withOpacity(0.2),
+          ),
         ),
       ],
     );
   }
 
   Widget _buildGoogleSignInButton() {
-    return BlocBuilder<LoginCubit,LoginState>(
-      builder: (state,contxt){
+    return BlocBuilder<LoginCubit, LoginState>(
+      builder: (state, contxt) {
         final cubit = context.read<LoginCubit>();
         return GestureDetector(
           onTap: () => cubit.signInWithGoogle(),
@@ -430,13 +465,13 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
             height: 50,
             decoration: BoxDecoration(
               color: AppColors.whiteClr,
-              borderRadius: BorderRadius.circular(25),
+              borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                    color: Colors.grey.withOpacity(0.2),
-                    spreadRadius: 1,
-                    blurRadius: 1
-                )
+                  color: Colors.grey.withOpacity(0.2),
+                  spreadRadius: 1,
+                  blurRadius: 1,
+                ),
               ],
               border: Border.all(
                 color: AppColors.darkBlueGrayClr,
@@ -448,10 +483,11 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 SvgPicture.asset(AppImages.googleSignInIcon),
-                SizedBox(width: 10,),
-                Text(AppStrings.signInWithGoogle,
+                SizedBox(width: 10),
+                Text(
+                  AppStrings.signInWithGoogle,
                   style: AppTextStyle.textStyleSixteenW500DarkBlueGryClr,
-                )
+                ),
               ],
             ),
           ),
@@ -459,5 +495,4 @@ class _LoginSignUpScreenState extends State<LoginSignUpScreen>
       },
     );
   }
-
 }

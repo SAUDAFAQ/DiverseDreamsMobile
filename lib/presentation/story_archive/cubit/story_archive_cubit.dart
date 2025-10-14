@@ -146,4 +146,37 @@ class StoryArchiveCubit extends Cubit<StoryArchiveState> {
     }
   }
 
+  // Delete a story from Firebase
+  Future<void> deleteStory(String storyId) async {
+    final FirebaseAuth auth = FirebaseAuth.instance;
+    final FirebaseFirestore firestore = FirebaseFirestore.instance;
+
+    try {
+      final user = auth.currentUser;
+      if (user == null) {
+        emit(const StoryArchiveState.unauthenticated());
+        return;
+      }
+
+      // Delete the story document
+      await firestore
+          .collection('users')
+          .doc(user.uid)
+          .collection('stories')
+          .where('storyId', isEqualTo: storyId)
+          .get()
+          .then((snapshot) {
+        for (var doc in snapshot.docs) {
+          doc.reference.delete();
+        }
+      });
+
+      // Refresh the stories list
+      await fetchStories();
+    } catch (error) {
+      debugPrint('Error deleting story: $error');
+      emit(StoryArchiveState.error('Failed to delete story: ${error.toString()}'));
+    }
+  }
+
 }

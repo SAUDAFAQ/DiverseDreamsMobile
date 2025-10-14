@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../model/model_story.dart';
-import '../auth_screen/cubit/login_cubit.dart';
+import '../login/cubit/login_cubit.dart';
 import '../story_archive/cubit/story_archive_cubit.dart';
 import '../story_creation_information/cubit/story_creation_information_cubit.dart';
 

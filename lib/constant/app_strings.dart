@@ -6,6 +6,7 @@ class AppStrings {
   static String email = "Email";
   static String password = "Password";
   static String login = "Login";
+  static String delete = "Delete";
   static String dontHaveAnAccount = "Don't have an account? ";
   static String orText = "OR";
   static String signUp = "Sign up";
@@ -41,7 +42,7 @@ class AppStrings {
   static String send = "Send";
   static String cancel = "Cancel";
   static String createYourStory = "Create your story";
-  static String printYourBooks = "Print your books";
+  static String printYourBooks = "Print Book";
   static String createStory = "Create story";
   static String printBooks = "Print books";
   static String next = "Next";

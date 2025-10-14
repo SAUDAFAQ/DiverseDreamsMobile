@@ -203,7 +203,7 @@ class _ResultScreenState extends State<ResultScreen> {
                           // Fetch speech audio bytes
                           var speechBytes =
                               await createSpeechHttp.SpeechService(
-                                  globalApiKey, paragraphs[currentIndex]);
+                                  openApiKey, paragraphs[currentIndex]);
 
                           // Encode the bytes to base64 to create a data URI
                           String base64Audio = base64Encode(speechBytes);

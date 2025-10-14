@@ -1,10 +1,10 @@
-import 'package:diverse_dream/presentation/auth_screen/login_signup_screen.dart';
+import 'package:diverse_dream/presentation/login/login_signup_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../model/model_story.dart';
-import '../presentation/auth_screen/cubit/login_cubit.dart';
+import '../presentation/login/cubit/login_cubit.dart';
 import '../presentation/character_input/character_input_screen.dart';
 import '../presentation/character_input/cubit/character_input_cubit.dart';
 import '../presentation/dashboard/dashboard.dart';
@@ -20,8 +20,7 @@ import '../presentation/story_generator/cubit/story_generator_cubit.dart';
 import '../presentation/story_generator/story_generator_screen.dart';
 import '../presentation/story_topic_input_details/cubit/story_input_details_cubit.dart';
 import '../presentation/story_topic_input_details/story_input_details_screen.dart';
-import '../presentation/subscription/cubit/subscription_cubit.dart';
-import '../presentation/subscription/subscription_screen.dart';
+import '../presentation/subscription/subscription_screen_new.dart';
 import '../widget/loading_screen_quiz.dart'; // Adjust the import path
 
 class AppRoutes {
@@ -87,10 +86,7 @@ class AppRoutes {
       case subscription:
         return CupertinoPageRoute(
           builder: (context) {
-            return BlocProvider(
-              create: (context) => SubscriptionCubit(),
-              child: SubscriptionScreen(),
-            );
+            return const SubscriptionScreenNew();
           },
         );
 

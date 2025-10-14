@@ -85,7 +85,7 @@ class StoryInputDetailCubit extends Cubit<StoryInputDetailState> {
     emit(const StoryInputDetailState.loading());
 
     try {
-      OpenAI.apiKey = globalApiKey;
+      OpenAI.apiKey = openApiKey;
       String prompt = promptText;
 
       Map<String, dynamic> storyDetails = {

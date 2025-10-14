@@ -27,8 +27,19 @@ class StoryDetailScreen extends StatelessWidget {
         child: BlocBuilder<StoryDetailCubit, StoryDetailState>(
           builder: (context, state) {
             return state.maybeWhen(
-              loading: () => const Center(
-                child: CircularProgressIndicator(),
+              loading: () => Container(
+                height: double.infinity,
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage(
+                      'assets/icons/mobile/bg_storygenerator_mobile.png',
+                    ),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                child: Center(
+                  child: CircularProgressIndicator(),
+                ),
               ),
               loaded: (paragraphs, currentIndex, imageUrl, isAudioSetupDone,
                   pdfBytes) {
@@ -79,7 +90,7 @@ class StoryDetailScreen extends StatelessWidget {
                                       base64Decode(imageUrl),
                                       width: imageSize,
                                       height: imageSize,
-                                      fit: BoxFit.contain,
+                                      fit: BoxFit.cover,
                                     )
                             else
                               const Text('No image available'),
